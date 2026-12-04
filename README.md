@@ -25,15 +25,18 @@ Le frontend communique avec l’API du projet backend.
 npm install
 npm run dev
 ```
+### Comptes de démonstration / Demo accounts
 
+| Rôle / Role | Utilisateur / Username | Mot de passe / Password |
+|---|---|---|
+| Super administrateur / Super administrator | `superadmin` | `SuperAdmin123!` |
+| Administrateur (Cégep Gérald-Godin) / Administrator | `admin` | `Admin123!` |
+
+Les comptes employeur, étudiant et responsable de stage ne sont pas créés automatiquement : l'administrateur les crée dans « Gestion des utilisateurs ».
+The employer, student and internship-coordinator accounts are not created automatically: the administrator creates them in "User management".
 ### Configuration
 
 Copier `.env.example` vers `.env`, puis ajuster l’URL de l’API backend au besoin.
-
-### Traductions
-
-Le texte français sert de clé de traduction : `t('Annuler')`. Les traductions anglaises se trouvent dans `src/locales/en.json` (et `fr.json` pour ajuster le français). Pour ajouter un texte, utiliser `t('Mon texte')` dans le composant, puis ajouter sa traduction dans `en.json`.
-
 ---
 
 ## 🇬🇧 English
