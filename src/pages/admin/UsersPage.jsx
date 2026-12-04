@@ -12,8 +12,10 @@ import {
   getUsers,
   updateUser
 } from '../../services/userService';
-
+
+import { useTranslation } from 'react-i18next';
 export function UsersPage() {
+  const { t } = useTranslation();
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
   const [roles, setRoles] = useState([]);
@@ -38,7 +40,7 @@ export function UsersPage() {
       setRoles(rolesData);
       setColleges(collegesData);
     } catch {
-      setError('Impossible de charger les utilisateurs.');
+      setError(t('Impossible de charger les utilisateurs.'));
     } finally {
       setLoading(false);
     }
@@ -54,10 +56,10 @@ export function UsersPage() {
 
     try {
       await createUser(user);
-      setMessage('Utilisateur créé avec succès.');
+      setMessage(t('Utilisateur créé avec succès.'));
       await loadData();
     } catch {
-      setError("Impossible de créer l'utilisateur.");
+      setError(t("Impossible de créer l'utilisateur."));
     }
   }
 
@@ -68,10 +70,10 @@ export function UsersPage() {
     try {
       await updateUser(selectedUser.idUtilisateur, user);
       setSelectedUser(null);
-      setMessage('Utilisateur modifié avec succès.');
+      setMessage(t('Utilisateur modifié avec succès.'));
       await loadData();
     } catch {
-      setError("Impossible de modifier l'utilisateur.");
+      setError(t("Impossible de modifier l'utilisateur."));
     }
   }
 
@@ -90,15 +92,15 @@ export function UsersPage() {
     try {
       if (user.actif) {
         await desactiverUser(user.idUtilisateur);
-        setMessage('Utilisateur désactivé.');
+        setMessage(t('Utilisateur désactivé.'));
       } else {
         await activerUser(user.idUtilisateur);
-        setMessage('Utilisateur activé.');
+        setMessage(t('Utilisateur activé.'));
       }
 
       await loadData();
     } catch {
-      setError("Impossible de modifier le statut de l'utilisateur.");
+      setError(t("Impossible de modifier le statut de l'utilisateur."));
     }
   }
 
@@ -106,11 +108,10 @@ export function UsersPage() {
     <AppLayout>
       <section className="page-header">
         <div>
-          <p className="page-kicker">Administration</p>
-          <h1>Gestion des utilisateurs</h1>
+          <p className="page-kicker">{t('Administration')}</p>
+          <h1>{t('Gestion des utilisateurs')}</h1>
           <p>
-            Créez les comptes et gérez les accès selon votre niveau
-            {"d'administration."}
+            {t('Créez les comptes et gérez les accès selon votre niveau d’administration.')}
           </p>
         </div>
       </section>
@@ -120,7 +121,7 @@ export function UsersPage() {
 
       <section className="admin-grid">
         <div className="panel">
-          <h2>{selectedUser ? 'Modifier un utilisateur' : 'Créer un utilisateur'}</h2>
+          <h2>{selectedUser ? t('Modifier un utilisateur') : t('Créer un utilisateur')}</h2>
           <UserForm
             roles={roles}
             colleges={colleges}
@@ -132,9 +133,9 @@ export function UsersPage() {
         </div>
 
         <div className="panel admin-list-panel">
-          <h2>Utilisateurs</h2>
+          <h2>{t('Utilisateurs')}</h2>
           {loading ? (
-            <p>Chargement...</p>
+            <p>{t('Chargement...')}</p>
           ) : (
             <UserTable
               users={users}

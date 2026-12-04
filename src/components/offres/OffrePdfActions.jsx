@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { getPdfOffreBlob } from '../../services/pdfService';
-
+
+import { useTranslation } from 'react-i18next';
 export function OffrePdfActions({ idOffre }) {
+  const { t } = useTranslation();
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState(null);
 
@@ -59,7 +61,7 @@ export function OffrePdfActions({ idOffre }) {
           onClick={handleAfficher}
           disabled={chargement}
         >
-          Afficher en PDF
+          {t('Afficher en PDF')}
         </button>
 
         <button
@@ -68,7 +70,7 @@ export function OffrePdfActions({ idOffre }) {
           onClick={handleImprimer}
           disabled={chargement}
         >
-          Imprimer
+          {t('Imprimer')}
         </button>
       </div>
 

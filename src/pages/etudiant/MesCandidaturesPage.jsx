@@ -6,7 +6,9 @@ import {
   retirerCandidature
 } from '../../services/candidatureService';
 import { formatDate } from '../../utils/formatDate';
-
+
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 const STATUT_LABELS = {
   EnAttente: 'En attente',
   Vue: 'Vue',
@@ -26,23 +28,23 @@ const STATUT_BADGE = {
 function getConfirmationContent(candidature) {
   if (candidature.emploiConfirme) {
     return {
-      badge: 'Emploi confirmé',
+      badge: i18n.t('Emploi confirmé'),
       badgeClass: 'badge-success',
-      titre: 'Emploi confirmé',
+      titre: i18n.t('Emploi confirmé'),
       message:
         candidature.messageConfirmationEmploi ||
-        "Emploi confirmé par l'employeur.",
+        i18n.t("Emploi confirmé par l'employeur."),
       date: candidature.dateConfirmationEmploi
     };
   }
 
   if (candidature.stageConfirme) {
     return {
-      badge: 'Stage confirmé',
+      badge: i18n.t('Stage confirmé'),
       badgeClass: 'badge-success',
-      titre: 'Stage confirmé',
+      titre: i18n.t('Stage confirmé'),
       message:
-        'Votre stage a été confirmé par l’employeur et le responsable de stage.',
+        i18n.t('Votre stage a été confirmé par l’employeur et le responsable de stage.'),
       date: candidature.dateConfirmationStage
     };
   }
@@ -51,10 +53,14 @@ function getConfirmationContent(candidature) {
     return {
       badge: `${candidature.nombreConfirmationsStage}/2`,
       badgeClass: 'badge-muted',
-      titre: 'Stage en confirmation',
+      titre: i18n.t('Stage en confirmation'),
       message:
-        `Votre stage a reçu ${candidature.nombreConfirmationsStage} confirmation` +
-        `${candidature.nombreConfirmationsStage > 1 ? 's' : ''} sur 2.`,
+        i18n.t(
+          candidature.nombreConfirmationsStage > 1
+            ? 'Votre stage a reçu {{n}} confirmations sur 2.'
+            : 'Votre stage a reçu {{n}} confirmation sur 2.',
+          { n: candidature.nombreConfirmationsStage }
+        ),
       date: candidature.dateConfirmationStage
     };
   }
@@ -63,6 +69,7 @@ function getConfirmationContent(candidature) {
 }
 
 export function MesCandidaturesPage() {
+  const { t } = useTranslation();
   const [candidatures, setCandidatures] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(null);
@@ -78,7 +85,7 @@ export function MesCandidaturesPage() {
       setCandidatures(data);
       setErreur(null);
     } catch {
-      setErreur('Impossible de récupérer vos candidatures.');
+      setErreur(t('Impossible de récupérer vos candidatures.'));
     } finally {
       setChargement(false);
     }
@@ -89,14 +96,14 @@ export function MesCandidaturesPage() {
   }, []);
 
   async function handleRetirer(id) {
-    if (!window.confirm('Retirer cette candidature ?')) return;
+    if (!window.confirm(t('Retirer cette candidature ?'))) return;
 
     try {
       await retirerCandidature(id);
-      setMessage('Candidature retirée.');
+      setMessage(t('Candidature retirée.'));
       charger();
     } catch {
-      setErreur('Impossible de retirer la candidature.');
+      setErreur(t('Impossible de retirer la candidature.'));
     }
   }
 
@@ -110,34 +117,33 @@ export function MesCandidaturesPage() {
   async function handleEnregistrer(id) {
     try {
       await mettreAJourCandidature(id, editMessage);
-      setMessage('Candidature mise à jour.');
+      setMessage(t('Candidature mise à jour.'));
       setErreur(null);
       setEditId(null);
       await charger();
     } catch {
-      setErreur('Impossible de mettre à jour la candidature.');
+      setErreur(t('Impossible de mettre à jour la candidature.'));
     }
   }
 
   return (
     <AppLayout>
       <div className="page-header">
-        <p className="page-kicker">Espace étudiant</p>
-        <h1>Mes candidatures</h1>
+        <p className="page-kicker">{t('Espace étudiant')}</p>
+        <h1>{t('Mes candidatures')}</h1>
         <p>
-          Suivez vos candidatures, modifiez votre message ou retirez une
-          candidature.
+          {t('Suivez vos candidatures, modifiez votre message ou retirez une candidature.')}
         </p>
       </div>
 
       {message && <p className="notice notice-success">{message}</p>}
       {erreur && <p className="notice notice-error">{erreur}</p>}
-      {chargement && <p>Chargement...</p>}
+      {chargement && <p>{t('Chargement...')}</p>}
 
       {!chargement && candidatures.length === 0 && (
         <div className="empty-state">
-          <h2>Aucune candidature</h2>
-          <p>Vous n&apos;avez postulé à aucune offre pour le moment.</p>
+          <h2>{t('Aucune candidature')}</h2>
+          <p>{t("Vous n'avez postulé à aucune offre pour le moment.")}</p>
         </div>
       )}
 
@@ -146,13 +152,13 @@ export function MesCandidaturesPage() {
           <table className="table">
             <thead>
               <tr>
-                <th>Offre</th>
-                <th>Statut</th>
-                <th>CV</th>
-                <th>Lettre</th>
-                <th>Date</th>
-                <th>Confirmé</th>
-                <th>Actions</th>
+                <th>{t('Offre')}</th>
+                <th>{t('Statut')}</th>
+                <th>{t('CV')}</th>
+                <th>{t('Lettre')}</th>
+                <th>{t('Date')}</th>
+                <th>{t('Confirmé')}</th>
+                <th>{t('Actions')}</th>
               </tr>
             </thead>
 
@@ -171,12 +177,12 @@ export function MesCandidaturesPage() {
                             STATUT_BADGE[candidature.statut] ?? 'badge-muted'
                           }`}
                         >
-                          {STATUT_LABELS[candidature.statut] ?? candidature.statut}
+                          {t(STATUT_LABELS[candidature.statut] ?? candidature.statut)}
                         </span>
                       </td>
 
-                      <td>{candidature.acv ? 'Oui' : 'Non'}</td>
-                      <td>{candidature.aLettreMotivation ? 'Oui' : 'Non'}</td>
+                      <td>{candidature.acv ? t('Oui') : t('Non')}</td>
+                      <td>{candidature.aLettreMotivation ? t('Oui') : t('Non')}</td>
                       <td>{formatDate(candidature.dateCandidature)}</td>
 
                       <td>
@@ -197,7 +203,7 @@ export function MesCandidaturesPage() {
                               className="table-action"
                               onClick={() => ouvrirEdition(candidature)}
                             >
-                              Modifier
+                              {t('Modifier')}
                             </button>
 
                             <button
@@ -207,7 +213,7 @@ export function MesCandidaturesPage() {
                                 handleRetirer(candidature.idCandidature)
                               }
                             >
-                              Retirer
+                              {t('Retirer')}
                             </button>
                           </div>
                         ) : (
@@ -221,17 +227,17 @@ export function MesCandidaturesPage() {
                         <td colSpan={7}>
                           <div className="candidature-reponse">
                             <strong className="candidature-reponse__titre">
-                              Réponse de l’employeur
+                              {t('Réponse de l’employeur')}
                             </strong>
 
                             <p className="candidature-reponse__message">
                               {candidature.messageReponseEmployeur ||
-                                'Aucun message fourni.'}
+                                t('Aucun message fourni.')}
                             </p>
 
                             {candidature.dateReponseEmployeur && (
                               <small className="candidature-reponse__date">
-                                Réponse reçue le{' '}
+                                {t('Réponse reçue le')}{' '}
                                 {formatDate(candidature.dateReponseEmployeur)}
                               </small>
                             )}
@@ -254,7 +260,7 @@ export function MesCandidaturesPage() {
 
                             {confirmation.date && (
                               <small className="candidature-reponse__date">
-                                Confirmation reçue le{' '}
+                                {t('Confirmation reçue le')}{' '}
                                 {formatDate(confirmation.date)}
                               </small>
                             )}
@@ -267,7 +273,7 @@ export function MesCandidaturesPage() {
                       <tr>
                         <td colSpan={7}>
                           <label>
-                            Nouveau message de motivation
+                            {t('Nouveau message de motivation')}
                             <textarea
                               rows={3}
                               value={editMessage}
@@ -284,7 +290,7 @@ export function MesCandidaturesPage() {
                                 handleEnregistrer(candidature.idCandidature)
                               }
                             >
-                              Enregistrer
+                              {t('Enregistrer')}
                             </button>
 
                             <button
@@ -292,7 +298,7 @@ export function MesCandidaturesPage() {
                               className="secondary-action"
                               onClick={() => setEditId(null)}
                             >
-                              Annuler
+                              {t('Annuler')}
                             </button>
                           </div>
                         </td>

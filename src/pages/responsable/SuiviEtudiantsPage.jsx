@@ -3,8 +3,10 @@ import { useEffect, useState } from 'react';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { suiviService } from '../../services/suiviService';
 import { formatStatus } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
 export function SuiviEtudiantsPage() {
+  const { t } = useTranslation();
   const [etudiants, setEtudiants] = useState([]);
   const [selected, setSelected] = useState(null);
   const [form, setForm] = useState({
@@ -40,7 +42,7 @@ export function SuiviEtudiantsPage() {
 
     setSelected(detail);
     setForm({ typeDemarche: 'Note', note: '', visibleEtudiant: true });
-    setMessage('Démarche ajoutée avec succès.');
+    setMessage(t('Démarche ajoutée avec succès.'));
   }
 
   useEffect(() => {
@@ -50,10 +52,10 @@ export function SuiviEtudiantsPage() {
   return (
     <AppLayout>
       <section className="page-header">
-        <p className="page-kicker">Responsable de stage</p>
-        <h1>Suivi des étudiants</h1>
+        <p className="page-kicker">{t('Responsable de stage')}</p>
+        <h1>{t('Suivi des étudiants')}</h1>
         <p>
-          Consultez la progression des étudiants et ajoutez des démarches de suivi.
+          {t('Consultez la progression des étudiants et ajoutez des démarches de suivi.')}
         </p>
       </section>
 
@@ -61,14 +63,14 @@ export function SuiviEtudiantsPage() {
 
       <section className="admin-grid">
         <div className="panel admin-list-panel">
-          <h2>Étudiants suivis</h2>
+          <h2>{t('Étudiants suivis')}</h2>
 
-          {loading && <p>Chargement des étudiants...</p>}
+          {loading && <p>{t('Chargement des étudiants...')}</p>}
 
           {!loading && etudiants.length === 0 && (
             <div className="empty-state">
-              <h2>Aucun étudiant trouvé</h2>
-              <p>Aucun étudiant n’est rattaché à votre collège pour le moment.</p>
+              <h2>{t('Aucun étudiant trouvé')}</h2>
+              <p>{t('Aucun étudiant n’est rattaché à votre collège pour le moment.')}</p>
             </div>
           )}
 
@@ -77,10 +79,10 @@ export function SuiviEtudiantsPage() {
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Étudiant</th>
-                    <th>Candidatures</th>
-                    <th>Dernier statut</th>
-                    <th>Action</th>
+                    <th>{t('Étudiant')}</th>
+                    <th>{t('Candidatures')}</th>
+                    <th>{t('Dernier statut')}</th>
+                    <th>{t('Action')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -98,7 +100,7 @@ export function SuiviEtudiantsPage() {
                         <span className="badge badge-muted">
                           {etudiant.dernierStatutCandidature
                             ? formatStatus(etudiant.dernierStatutCandidature)
-                            : 'Aucun'}
+                            : t('Aucun')}
                         </span>
                       </td>
                       <td>
@@ -107,7 +109,7 @@ export function SuiviEtudiantsPage() {
                           type="button"
                           onClick={() => ouvrirDetail(etudiant.idEtudiant)}
                         >
-                          Voir
+                          {t('Voir')}
                         </button>
                       </td>
                     </tr>
@@ -121,9 +123,9 @@ export function SuiviEtudiantsPage() {
         <div className="panel">
           {!selected && (
             <div className="empty-state">
-              <h2>Détail de l’étudiant</h2>
+              <h2>{t('Détail de l’étudiant')}</h2>
               <p>
-                Sélectionnez un étudiant pour voir ses candidatures et ses démarches.
+                {t('Sélectionnez un étudiant pour voir ses candidatures et ses démarches.')}
               </p>
             </div>
           )}
@@ -135,17 +137,17 @@ export function SuiviEtudiantsPage() {
               </h2>
               <p>{selected.courriel}</p>
 
-              <h3>Candidatures</h3>
+              <h3>{t('Candidatures')}</h3>
               {selected.candidatures.length === 0 ? (
-                <p>Aucune candidature pour le moment.</p>
+                <p>{t('Aucune candidature pour le moment.')}</p>
               ) : (
                 <div className="table-shell">
                   <table className="table">
                     <thead>
                       <tr>
-                        <th>Offre</th>
-                        <th>Type</th>
-                        <th>Statut</th>
+                        <th>{t('Offre')}</th>
+                        <th>{t('Type')}</th>
+                        <th>{t('Statut')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -165,9 +167,9 @@ export function SuiviEtudiantsPage() {
                 </div>
               )}
 
-              <h3>Démarches</h3>
+              <h3>{t('Démarches')}</h3>
               {selected.demarches.length === 0 ? (
-                <p>Aucune démarche ajoutée.</p>
+                <p>{t('Aucune démarche ajoutée.')}</p>
               ) : (
                 <div className="documents-liste">
                   {selected.demarches.map((demarche) => (
@@ -177,8 +179,8 @@ export function SuiviEtudiantsPage() {
                         <p>{demarche.note}</p>
                         <span className="badge badge-muted">
                           {demarche.visibleEtudiant
-                            ? 'Visible par l’étudiant'
-                            : 'Note interne'}
+                            ? t('Visible par l’étudiant')
+                            : t('Note interne')}
                         </span>
                       </div>
                       <span>
@@ -191,22 +193,22 @@ export function SuiviEtudiantsPage() {
 
               <form className="admin-form" onSubmit={ajouterDemarche}>
                 <label>
-                  Type de démarche
+                  {t('Type de démarche')}
                   <select
                     value={form.typeDemarche}
                     onChange={(e) =>
                       setForm({ ...form, typeDemarche: e.target.value })
                     }
                   >
-                    <option value="Note">Note</option>
-                    <option value="Appel">Appel</option>
-                    <option value="Courriel">Courriel</option>
-                    <option value="Rencontre">Rencontre</option>
+                    <option value="Note">{t('Note')}</option>
+                    <option value="Appel">{t('Appel')}</option>
+                    <option value="Courriel">{t('Courriel')}</option>
+                    <option value="Rencontre">{t('Rencontre')}</option>
                   </select>
                 </label>
 
                 <label>
-                  Visible par l’étudiant
+                  {t('Visible par l’étudiant')}
                   <select
                     value={form.visibleEtudiant ? 'true' : 'false'}
                     onChange={(e) =>
@@ -216,13 +218,13 @@ export function SuiviEtudiantsPage() {
                       })
                     }
                   >
-                    <option value="true">Oui</option>
-                    <option value="false">Non, note interne</option>
+                    <option value="true">{t('Oui')}</option>
+                    <option value="false">{t('Non, note interne')}</option>
                   </select>
                 </label>
 
                 <label>
-                  Note
+                  {t('Note')}
                   <textarea
                     rows="4"
                     value={form.note}
@@ -231,7 +233,7 @@ export function SuiviEtudiantsPage() {
                 </label>
 
                 <button className="primary-action" type="submit">
-                  Ajouter la démarche
+                  {t('Ajouter la démarche')}
                 </button>
               </form>
             </>

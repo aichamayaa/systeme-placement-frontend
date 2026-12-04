@@ -5,7 +5,8 @@ import { getDomainesEtudes } from '../../services/domaineEtudeService';
 import { OffreCard } from '../../components/offres/OffreCard';
 import { CandidatureForm } from '../../components/candidatures/CandidatureForm';
 import { OffrePdfActions } from '../../components/offres/OffrePdfActions';
-
+
+import { useTranslation } from 'react-i18next';
 function getMessageErreur(error, fallback) {
   return (
     error.response?.data?.message ||
@@ -16,6 +17,7 @@ function getMessageErreur(error, fallback) {
 }
 
 export function RechercheOffresPage() {
+  const { t } = useTranslation();
   const [type, setType] = useState('');
   const [idDomaine, setIdDomaine] = useState('');
   const [lieu, setLieu] = useState('');
@@ -42,7 +44,7 @@ export function RechercheOffresPage() {
         );
       } catch (error) {
         setErreur(
-          getMessageErreur(error, 'Impossible de charger les domaines.')
+          getMessageErreur(error, t('Impossible de charger les domaines.'))
         );
       }
     }
@@ -69,7 +71,7 @@ export function RechercheOffresPage() {
       setOffres(data);
     } catch (error) {
       setErreur(
-        getMessageErreur(error, 'Impossible de récupérer les offres.')
+        getMessageErreur(error, t('Impossible de récupérer les offres.'))
       );
       setOffres([]);
     } finally {
@@ -97,34 +99,34 @@ export function RechercheOffresPage() {
   return (
     <AppLayout>
       <section className="page-header">
-        <p className="page-kicker">Espace étudiant</p>
-        <h1>Recherche d&apos;offres</h1>
-        <p>Trouvez un emploi ou un stage et postulez en ligne.</p>
+        <p className="page-kicker">{t('Espace étudiant')}</p>
+        <h1>{t("Recherche d'offres")}</h1>
+        <p>{t('Trouvez un emploi ou un stage et postulez en ligne.')}</p>
       </section>
 
       <form className="panel" onSubmit={handleSearch}>
         <div className="offre-filters">
           <label className="offre-filters__label">
-            Type
+            {t('Type')}
             <select
               className="offre-filters__select"
               value={type}
               onChange={(event) => setType(event.target.value)}
             >
-              <option value="">Tous les types</option>
-              <option value="Emploi">Emploi</option>
-              <option value="Stage">Stage</option>
+              <option value="">{t('Tous les types')}</option>
+              <option value="Emploi">{t('Emploi')}</option>
+              <option value="Stage">{t('Stage')}</option>
             </select>
           </label>
 
           <label className="offre-filters__label">
-            Domaine
+            {t('Domaine')}
             <select
               className="offre-filters__select"
               value={idDomaine}
               onChange={(event) => setIdDomaine(event.target.value)}
             >
-              <option value="">Tous les domaines</option>
+              <option value="">{t('Tous les domaines')}</option>
               {domaines.map((domaine) => (
                 <option key={domaine.idDomaine} value={domaine.idDomaine}>
                   {domaine.nom}
@@ -134,37 +136,37 @@ export function RechercheOffresPage() {
           </label>
 
           <label className="offre-filters__label">
-            Lieu
+            {t('Lieu')}
             <input
               className="offre-filters__select"
-              placeholder="Ville ou adresse"
+              placeholder={t('Ville ou adresse')}
               value={lieu}
               onChange={(event) => setLieu(event.target.value)}
             />
           </label>
 
           <label className="offre-filters__label">
-            Mots-clés
+            {t('Mots-clés')}
             <input
               className="offre-filters__select"
-              placeholder="Titre ou description"
+              placeholder={t('Titre ou description')}
               value={motsCles}
               onChange={(event) => setMotsCles(event.target.value)}
             />
           </label>
 
           <button type="submit" className="primary-action">
-            Rechercher
+            {t('Rechercher')}
           </button>
         </div>
       </form>
 
-      {chargement && <p>Chargement...</p>}
+      {chargement && <p>{t('Chargement...')}</p>}
 
       {erreur && <p className="notice notice-error">{erreur}</p>}
 
       {!chargement && recherchee && offres.length === 0 && (
-        <p className="notice">Aucune offre trouvée.</p>
+        <p className="notice">{t('Aucune offre trouvée.')}</p>
       )}
 
       {confirmation && (
@@ -186,11 +188,10 @@ export function RechercheOffresPage() {
         <section className="apply-section" ref={applySectionRef}>
           <div className="apply-header">
             <div>
-              <p className="page-kicker">Candidature</p>
-              <h2>Postuler à cette offre</h2>
+              <p className="page-kicker">{t('Candidature')}</p>
+              <h2>{t('Postuler à cette offre')}</h2>
               <p>
-                Vérifiez les informations de l&apos;offre, puis joignez votre CV
-                et votre lettre de motivation.
+                {t("Vérifiez les informations de l'offre, puis joignez votre CV et votre lettre de motivation.")}
               </p>
             </div>
 
@@ -199,20 +200,20 @@ export function RechercheOffresPage() {
               className="secondary-action"
               onClick={() => setIdOffrePostuler(null)}
             >
-              Fermer
+              {t('Fermer')}
             </button>
           </div>
 
           <div className="apply-grid">
             <aside className="apply-offer-card">
               <span className="badge">
-                {offreSelectionnee.typeOffre || 'Offre'}
+                {offreSelectionnee.typeOffre || t('Offre')}
               </span>
 
               <h3>{offreSelectionnee.titre}</h3>
 
               <p className="apply-company">
-                {offreSelectionnee.nomEmployeur || 'Employeur non précisé'}
+                {offreSelectionnee.nomEmployeur || t('Employeur non précisé')}
               </p>
 
               {offreSelectionnee.domaines?.length > 0 && (
@@ -230,13 +231,13 @@ export function RechercheOffresPage() {
 
               <dl className="apply-offer-info">
                 <div>
-                  <dt>Lieu</dt>
-                  <dd>{offreSelectionnee.ville || 'Non précisé'}</dd>
+                  <dt>{t('Lieu')}</dt>
+                  <dd>{offreSelectionnee.ville || t('Non précisé')}</dd>
                 </div>
 
                 <div>
-                  <dt>Statut</dt>
-                  <dd>{offreSelectionnee.statut || 'Non précisé'}</dd>
+                  <dt>{t('Statut')}</dt>
+                  <dd>{offreSelectionnee.statut || t('Non précisé')}</dd>
                 </div>
               </dl>
 
@@ -250,10 +251,13 @@ export function RechercheOffresPage() {
                 idOffre={idOffrePostuler}
                 titreOffre={offreSelectionnee.titre}
                 onSuccess={(candidature) => {
-                  const titre = offreSelectionnee.titre ?? "l'offre";
+                  const titre = offreSelectionnee.titre ?? t("l'offre");
 
                   setConfirmation(
-                    `Merci d'avoir postulé à : ${titre}. Numéro de confirmation : ${candidature.idCandidature}.`
+                    t("Merci d'avoir postulé à : {{titre}}. Numéro de confirmation : {{numero}}.", {
+                      titre,
+                      numero: candidature.idCandidature
+                    })
                   );
 
                   setIdOffrePostuler(null);

@@ -15,7 +15,8 @@ import {
   modifierOffreStage,
   supprimerOffre,
 } from '../../services/offreService';
-
+
+import { useTranslation } from 'react-i18next';
 const VUE_LISTE = 'liste';
 const VUE_DETAIL = 'detail';
 const VUE_FORM_EMPLOI = 'form-emploi';
@@ -39,6 +40,7 @@ function domaineAccepteStagiaires(domaine) {
 }
 
 export function OffresEmployeurPage() {
+  const { t } = useTranslation();
   const [vue, setVue] = useState(VUE_LISTE);
   const [offres, setOffres] = useState([]);
   const [domaines, setDomaines] = useState([]);
@@ -136,7 +138,7 @@ export function OffresEmployeurPage() {
     try {
       await supprimerOffre(idOffre);
       setOffres((prev) => prev.filter((o) => o.idOffre !== idOffre));
-      afficherSucces('Offre supprimée avec succès.');
+      afficherSucces(t('Offre supprimée avec succès.'));
     } catch (e) {
       setErreur(messageErreur(e));
     }
@@ -157,7 +159,7 @@ export function OffresEmployeurPage() {
           await modifierOffreEmploi(offreSelectionnee.idOffre, payload);
         }
 
-        afficherSucces('Offre modifiée avec succès.');
+        afficherSucces(t('Offre modifiée avec succès.'));
       } else {
         if (isStage) {
           await creerOffreStage(payload);
@@ -165,13 +167,13 @@ export function OffresEmployeurPage() {
           await creerOffreEmploi(payload);
         }
 
-        afficherSucces('Offre publiée avec succès.');
+        afficherSucces(t('Offre publiée avec succès.'));
       }
 
       setVue(VUE_LISTE);
       chargerOffres();
     } catch (e) {
-      setErreurForm(messageErreur(e) ?? 'Une erreur est survenue.');
+      setErreurForm(messageErreur(e) ?? t('Une erreur est survenue.'));
     } finally {
       setChargementForm(false);
     }
@@ -186,13 +188,13 @@ export function OffresEmployeurPage() {
     return (
       <AppLayout>
         <div className="page-header">
-          <p className="page-kicker">Gestion des offres</p>
+          <p className="page-kicker">{t('Gestion des offres')}</p>
           <h1>
             {offreSelectionnee
-              ? `Modifier - ${offreSelectionnee.titre}`
+              ? t('Modifier - {{titre}}', { titre: offreSelectionnee.titre })
               : vue === VUE_FORM_STAGE
-                ? 'Nouvelle offre de stage'
-                : "Nouvelle offre d'emploi"}
+                ? t('Nouvelle offre de stage')
+                : t("Nouvelle offre d'emploi")}
           </h1>
         </div>
 
@@ -219,7 +221,7 @@ export function OffresEmployeurPage() {
       <AppLayout>
         <div className="page-header">
           <p className="page-kicker">
-            {o.typeOffre === 'Stage' ? 'Stage' : 'Emploi'} · {formatStatus(o.statut)}
+            {o.typeOffre === 'Stage' ? t('Stage') : t('Emploi')} · {formatStatus(o.statut)}
           </p>
           <h1>{o.titre}</h1>
           <p>
@@ -234,7 +236,7 @@ export function OffresEmployeurPage() {
             style={{ marginBottom: '20px' }}
             onClick={() => setVue(VUE_LISTE)}
           >
-            Retour à la liste
+            {t('Retour à la liste')}
           </button>
 
           {o.domaines?.length > 0 && (
@@ -255,7 +257,7 @@ export function OffresEmployeurPage() {
               className="primary-action"
               onClick={() => handleModifier(o)}
             >
-              Modifier
+              {t('Modifier')}
             </button>
           </div>
 
@@ -270,9 +272,9 @@ export function OffresEmployeurPage() {
   return (
     <AppLayout>
       <div className="page-header">
-        <p className="page-kicker">Employeur</p>
-        <h1>Mes offres</h1>
-        <p>Gérez vos offres d&apos;emploi et de stage.</p>
+        <p className="page-kicker">{t('Employeur')}</p>
+        <h1>{t('Mes offres')}</h1>
+        <p>{t("Gérez vos offres d'emploi et de stage.")}</p>
       </div>
 
       {succes && <p className="notice notice-success">{succes}</p>}
@@ -292,7 +294,7 @@ export function OffresEmployeurPage() {
             className="primary-action"
             onClick={() => handleNouvelleOffre('Emploi')}
           >
-            + Offre d&apos;emploi
+            {t("+ Offre d'emploi")}
           </button>
 
           <button
@@ -300,13 +302,13 @@ export function OffresEmployeurPage() {
             className="primary-action"
             onClick={() => handleNouvelleOffre('Stage')}
           >
-            + Offre de stage
+            {t('+ Offre de stage')}
           </button>
         </div>
       </div>
 
       {chargement ? (
-        <p>Chargement...</p>
+        <p>{t('Chargement...')}</p>
       ) : (
         <div className="panel" style={{ marginTop: '16px' }}>
           <OffreTable

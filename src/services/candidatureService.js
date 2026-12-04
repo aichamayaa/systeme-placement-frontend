@@ -1,5 +1,6 @@
 import apiClient from './apiClient';
-
+
+import i18n, { langueCourante } from '../i18n';
 // US-10 : candidatures reçues pour une offre
 export async function getCandidaturesOffre(idOffre) {
   const { data } = await apiClient.get(`/offres/${idOffre}/candidatures`);
@@ -57,7 +58,7 @@ export async function telechargerDocument(idDocument, nomFichier) {
     headers: token ? { Authorization: `Bearer ${token}` } : {}
   });
   if (!response.ok) {
-    throw new Error('Téléchargement échoué.');
+    throw new Error(i18n.t('Téléchargement échoué.'));
   }
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
@@ -87,11 +88,14 @@ export async function uploadDocument(fichier) {
   const token = localStorage.getItem('token');
   const response = await fetch(`${base}/candidatures/cv`, {
     method: 'POST',
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    headers: {
+      'Accept-Language': langueCourante(),
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
     body: formData
   });
   if (!response.ok) {
-    let message = 'Téléversement du document échoué.';
+    let message = i18n.t('Téléversement du document échoué.');
 
     try {
       const data = await response.json();

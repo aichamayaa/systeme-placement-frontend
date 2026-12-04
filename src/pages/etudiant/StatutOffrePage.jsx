@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { OffreTable } from '../../components/offres/OffreTable';
 import { getOffres } from '../../services/offreService';
-
+
+import { useTranslation } from 'react-i18next';
 export function StatutOffrePage() {
+  const { t } = useTranslation();
   const [offres, setOffres] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(null);
@@ -11,7 +13,7 @@ export function StatutOffrePage() {
   useEffect(() => {
     getOffres()
       .then(setOffres)
-      .catch(() => setErreur('Impossible de récupérer les offres.'))
+      .catch(() => setErreur(t('Impossible de récupérer les offres.')))
       .finally(() => setChargement(false));
   }, []);
 
@@ -19,13 +21,13 @@ export function StatutOffrePage() {
     <AppLayout>
       <section className="dashboard-hero">
         <div>
-          <p className="page-kicker">Offres</p>
-          <h1>Statut des offres</h1>
-          <p>Consultez toutes les offres et leur statut actuel.</p>
+          <p className="page-kicker">{t('Offres')}</p>
+          <h1>{t('Statut des offres')}</h1>
+          <p>{t('Consultez toutes les offres et leur statut actuel.')}</p>
         </div>
       </section>
 
-      {chargement && <p>Chargement...</p>}
+      {chargement && <p>{t('Chargement...')}</p>}
       {erreur && <p className="form-error">{erreur}</p>}
       {!chargement && !erreur && (
         <OffreTable offres={offres} isEmployeur={false} onVoir={() => {}} />

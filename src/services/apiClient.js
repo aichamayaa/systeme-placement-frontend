@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { langueCourante } from '../i18n';
 
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? 'https://localhost:7266/api',
@@ -8,6 +9,8 @@ const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
+  config.headers['Accept-Language'] = langueCourante();
+
   const token = localStorage.getItem('token');
 
   if (token) {

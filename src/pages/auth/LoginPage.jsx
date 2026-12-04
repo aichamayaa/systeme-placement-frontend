@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { LoginForm } from '../../components/auth/LoginForm';
+import { LanguageSwitcher } from '../../components/common/LanguageSwitcher';
 import { useAuth } from '../../hooks/useAuth';
 import { applyAppearanceTheme } from '../../utils/collegeTheme';
-
+
+import { useTranslation } from 'react-i18next';
 export function LoginPage() {
+  const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
   const [isDarkMode, setIsDarkMode] = useState(
     () => document.documentElement.dataset.theme === 'dark'
@@ -28,12 +31,12 @@ export function LoginPage() {
           <img
             className="login-logo"
             src="/images/GeraldGodin_Logo_COULEUR@2x.png"
-            alt="Cégep Gérald-Godin"
+            alt={t('Cégep Gérald-Godin')}
           />
 
           <div>
-            <p className="login-eyebrow">Cégep Gérald-Godin</p>
-            <h1>Placement en ligne</h1>
+            <p className="login-eyebrow">{t('Cégep Gérald-Godin')}</p>
+            <h1>{t('Placement en ligne')}</h1>
           </div>
         </div>
 
@@ -46,9 +49,9 @@ export function LoginPage() {
               width: '100%',
             }}
           >
-            Votre espace de placement,
+            {t('Votre espace de placement,')}
             <br />
-            au cœur de votre cégep.
+            {t('au cœur de votre cégep.')}
           </h2>
 
           <p
@@ -59,22 +62,23 @@ export function LoginPage() {
               width: '100%',
             }}
           >
-            Offres, candidatures, stages, emplois et suivi réunis au même endroit.
+            {t('Offres, candidatures, stages, emplois et suivi réunis au même endroit.')}
           </p>
         </div>
       </section>
 
       <section className="login-panel">
+        <LanguageSwitcher />
         <button
           className="theme-toggle"
           type="button"
           aria-pressed={isDarkMode}
           onClick={toggleTheme}
         >
-          {isDarkMode ? '☀️ Mode clair' : '🌙 Mode sombre'}
+          {isDarkMode ? t('☀️ Mode clair') : t('🌙 Mode sombre')}
         </button>
-        <p className="login-eyebrow">Accès sécurisé</p>
-        <h2>Connexion</h2>
+        <p className="login-eyebrow">{t('Accès sécurisé')}</p>
+        <h2>{t('Connexion')}</h2>
         <LoginForm />
       </section>
     </main>

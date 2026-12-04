@@ -11,11 +11,13 @@ import {
 } from '../../services/candidatureService';
 import { getMesOffres } from '../../services/offreService';
 import { getDomainesEtudes } from '../../services/domaineEtudeService';
-
+
+import { useTranslation } from 'react-i18next';
 const VUE_LISTE = 'liste';
 const VUE_DETAIL = 'detail';
 
 export function CandidaturesRecuesPage() {
+    const { t } = useTranslation();
     const [vue, setVue] = useState(VUE_LISTE);
     const [modeFiltre, setModeFiltre] = useState('offre'); // 'offre' | 'domaine'
     const [offres, setOffres] = useState([]);
@@ -96,10 +98,10 @@ export function CandidaturesRecuesPage() {
 
         if (statut === 'Acceptee' || statut === 'Refusee') {
             message = window.prompt(
-                "Message de réponse pour l'étudiant (optionnel) :",
+                t("Message de réponse pour l'étudiant (optionnel) :"),
                 statut === 'Acceptee'
-                    ? 'Votre candidature a été acceptée.'
-                    : 'Votre candidature a été refusée.'
+                    ? t('Votre candidature a été acceptée.')
+                    : t('Votre candidature a été refusée.')
             );
 
             if (message === null) return;
@@ -124,7 +126,7 @@ export function CandidaturesRecuesPage() {
                 );
             }
 
-            afficherSucces('Statut mis à jour.');
+            afficherSucces(t('Statut mis à jour.'));
         } catch (e) {
             setErreur(e.response?.data?.message ?? e.message);
         }
@@ -132,13 +134,13 @@ export function CandidaturesRecuesPage() {
 
     async function handleConfirmerEmploi(idCandidature) {
         const message = window.prompt(
-            "Message de confirmation pour l'étudiant :",
-            "Emploi confirmé par l'employeur."
+            t("Message de confirmation pour l'étudiant :"),
+            t("Emploi confirmé par l'employeur.")
         );
 
         if (message === null) return;
 
-        const messageConfirmation = message.trim() || "Emploi confirmé par l'employeur.";
+        const messageConfirmation = message.trim() || t("Emploi confirmé par l'employeur.");
         const dateConfirmation = new Date().toISOString();
 
         setErreur(null);
@@ -172,7 +174,7 @@ export function CandidaturesRecuesPage() {
                 );
             }
 
-            afficherSucces('Emploi confirmé avec succès.');
+            afficherSucces(t('Emploi confirmé avec succès.'));
         } catch (e) {
             setErreur(e.response?.data?.message ?? e.message);
         }
@@ -187,8 +189,8 @@ export function CandidaturesRecuesPage() {
         return (
             <AppLayout>
                 <div className="page-header">
-                    <p className="page-kicker">Candidatures reçues</p>
-                    <h1>Détail de la candidature</h1>
+                    <p className="page-kicker">{t('Candidatures reçues')}</p>
+                    <h1>{t('Détail de la candidature')}</h1>
                 </div>
 
                 {succes && <p className="notice notice-success">{succes}</p>}
@@ -209,9 +211,9 @@ export function CandidaturesRecuesPage() {
     return (
         <AppLayout>
             <div className="page-header">
-                <p className="page-kicker">Employeur</p>
-                <h1>Candidatures reçues</h1>
-                <p>Consultez et gérez les candidatures pour vos offres, par offre ou par domaine.</p>
+                <p className="page-kicker">{t('Employeur')}</p>
+                <h1>{t('Candidatures reçues')}</h1>
+                <p>{t('Consultez et gérez les candidatures pour vos offres, par offre ou par domaine.')}</p>
             </div>
 
             {succes && <p className="notice notice-success">{succes}</p>}
@@ -220,27 +222,27 @@ export function CandidaturesRecuesPage() {
             <div className="panel" style={{ marginBottom: '16px' }}>
                 <div className="offre-filters">
                     <label className="offre-filters__label">
-                        Filtrer par
+                        {t('Filtrer par')}
                         <select
                             className="offre-filters__select"
                             value={modeFiltre}
                             onChange={(e) => changerMode(e.target.value)}
                         >
-                            <option value="offre">Offre</option>
-                            <option value="domaine">Domaine</option>
+                            <option value="offre">{t('Offre')}</option>
+                            <option value="domaine">{t('Domaine')}</option>
                         </select>
                     </label>
 
                     {modeFiltre === 'offre' ? (
                         <label className="offre-filters__label">
-                            Offre
+                            {t('Offre')}
                             <select
                                 className="offre-filters__select"
                                 value={idOffreSelectionnee}
                                 onChange={(e) => setIdOffreSelectionnee(e.target.value)}
                                 style={{ minWidth: '260px' }}
                             >
-                                <option value="">-- Choisir une offre --</option>
+                                <option value="">{t('-- Choisir une offre --')}</option>
                                 {offres.map((o) => (
                                     <option key={o.idOffre} value={o.idOffre}>
                                         {o.titre} ({o.typeOffre})
@@ -250,14 +252,14 @@ export function CandidaturesRecuesPage() {
                         </label>
                     ) : (
                         <label className="offre-filters__label">
-                            Domaine
+                            {t('Domaine')}
                             <select
                                 className="offre-filters__select"
                                 value={idDomaineSelectionne}
                                 onChange={(e) => setIdDomaineSelectionne(e.target.value)}
                                 style={{ minWidth: '260px' }}
                             >
-                                <option value="">-- Choisir un domaine --</option>
+                                <option value="">{t('-- Choisir un domaine --')}</option>
                                 {domaines.map((d) => (
                                     <option key={d.idDomaine} value={d.idDomaine}>
                                         {d.nom}
@@ -272,7 +274,7 @@ export function CandidaturesRecuesPage() {
             {aUneSelection && (
                 <div className="panel">
                     {chargement ? (
-                        <p>Chargement...</p>
+                        <p>{t('Chargement...')}</p>
                     ) : (
                         <CandidatureTable
                             candidatures={candidatures}

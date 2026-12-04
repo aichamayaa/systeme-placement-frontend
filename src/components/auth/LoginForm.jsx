@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
-
+
+import { useTranslation } from 'react-i18next';
 export function LoginForm() {
+  const { t } = useTranslation();
   const { login } = useAuth();
 
   const [nomUtilisateur, setNomUtilisateur] = useState('');
@@ -17,7 +19,7 @@ export function LoginForm() {
     try {
       await login({ nomUtilisateur, motDePasse });
     } catch {
-      setError("Nom d'utilisateur ou mot de passe invalide.");
+      setError(t("Nom d'utilisateur ou mot de passe invalide."));
     } finally {
       setIsSubmitting(false);
     }
@@ -26,7 +28,7 @@ export function LoginForm() {
   return (
     <form className="login-form" onSubmit={handleSubmit}>
       <label>
-        {"Nom d'utilisateur"}
+        {t("Nom d'utilisateur")}
         <input
           value={nomUtilisateur}
           onChange={(event) => setNomUtilisateur(event.target.value)}
@@ -36,7 +38,7 @@ export function LoginForm() {
       </label>
 
       <label>
-        Mot de passe
+        {t('Mot de passe')}
         <input
           type="password"
           value={motDePasse}
@@ -49,7 +51,7 @@ export function LoginForm() {
       {error && <p className="form-error">{error}</p>}
 
       <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Connexion...' : 'Se connecter'}
+        {isSubmitting ? t('Connexion...') : t('Se connecter')}
       </button>
     </form>
   );

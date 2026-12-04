@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
 export function OffreDetailsPage() {
-  return <h1>Détails de l’offre</h1>;
+  const { t } = useTranslation();
+  return <h1>{t('Détails de l’offre')}</h1>;
 }

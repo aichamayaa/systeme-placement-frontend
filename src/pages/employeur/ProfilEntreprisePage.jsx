@@ -5,7 +5,9 @@ import {
     getMonProfilEntreprise,
     updateMonProfilEntreprise
 } from '../../services/entrepriseService';
-
+
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 const initialForm = {
     nom: '',
     secteur: '',
@@ -22,10 +24,11 @@ function getErrorMessage(error) {
         return Object.values(data.errors).flat().join(' ');
     }
 
-    return data?.message ?? data?.title ?? 'Une erreur est survenue.';
+    return data?.message ?? data?.title ?? i18n.t('Une erreur est survenue.');
 }
 
 export function ProfilEntreprisePage() {
+    const { t } = useTranslation();
     const [entreprise, setEntreprise] = useState(null);
     const [form, setForm] = useState(initialForm);
     const [loading, setLoading] = useState(true);
@@ -53,7 +56,7 @@ export function ProfilEntreprisePage() {
                 setEntreprise(null);
                 setForm(initialForm);
             } else {
-                setError(getErrorMessage(e) || 'Impossible de charger le profil de l\u2019entreprise!');
+                setError(getErrorMessage(e) || t('Impossible de charger le profil de l’entreprise!'));
             }
         } finally {
             setLoading(false);
@@ -90,7 +93,7 @@ export function ProfilEntreprisePage() {
         };
 
         if (!payload.nom || !payload.secteur || !payload.adresse) {
-            setError("Le nom, le secteur et l'adresse sont obligatoires.");
+            setError(t("Le nom, le secteur et l'adresse sont obligatoires."));
             setSaving(false);
             return;
         }
@@ -98,10 +101,10 @@ export function ProfilEntreprisePage() {
         try {
             if (entreprise) {
                 await updateMonProfilEntreprise(payload);
-                setMessage('Profil de l\u2019entreprise modifi\u00e9 avec succ\u00e8s.');
+                setMessage(t('Profil de l’entreprise modifié avec succès.'));
             } else {
                 await createMonProfilEntreprise(payload);
-                setMessage('Profil de l\u2019entreprise cr\u00e9\u00e9 avec succ\u00e8s.');
+                setMessage(t('Profil de l’entreprise créé avec succès.'));
             }
 
             await loadProfil();
@@ -116,10 +119,10 @@ export function ProfilEntreprisePage() {
         <AppLayout>
             <section className="page-header">
                 <div>
-                    <p className="page-kicker">Employeur</p>
-                    <h1>Profil entreprise</h1>
+                    <p className="page-kicker">{t('Employeur')}</p>
+                    <h1>{t('Profil entreprise')}</h1>
                     <p>
-                        Cr&eacute;ez ou mettez &agrave; jour les informations de votre entreprise afin de pr&eacute;senter votre organisation sur la plateforme.
+                        {t('Créez ou mettez à jour les informations de votre entreprise afin de présenter votre organisation sur la plateforme.')}
                     </p>
                 </div>
             </section>
@@ -128,53 +131,53 @@ export function ProfilEntreprisePage() {
             {error && <p className="notice notice-error">{error}</p>}
 
             {loading ? (
-                <p>Chargement...</p>
+                <p>{t('Chargement...')}</p>
             ) : (
                 <section className="admin-grid">
                     <div className="panel">
                         <h2>
                             {entreprise
-                                ? 'Modifier mon entreprise'
-                                : 'Cr\u00e9er mon entreprise'}
+                                ? t('Modifier mon entreprise')
+                                : t('Créer mon entreprise')}
                         </h2>
 
                         <form onSubmit={handleSubmit} className="admin-form">
                             <div className="form-grid">
                                 <label>
-                                    Nom
+                                    {t('Nom')}
                                     <input
                                         type="text"
                                         name="nom"
                                         value={form.nom}
                                         onChange={handleChange}
-                                        placeholder="Ex. TechNova Solutions"
+                                        placeholder={t('Ex. TechNova Solutions')}
                                     />
                                 </label>
 
                                 <label>
-                                    Secteur
+                                    {t('Secteur')}
                                     <input
                                         type="text"
                                         name="secteur"
                                         value={form.secteur}
                                         onChange={handleChange}
-                                        placeholder="Ex. Technologies de l'information"
+                                        placeholder={t("Ex. Technologies de l'information")}
                                     />
                                 </label>
 
                                 <label>
-                                    Adresse
+                                    {t('Adresse')}
                                     <input
                                         type="text"
                                         name="adresse"
                                         value={form.adresse}
                                         onChange={handleChange}
-                                        placeholder={"Ex. 123 rue Saint-Laurent, Montr\u00e9al"}
+                                        placeholder={t('Ex. 123 rue Saint-Laurent, Montréal')}
                                     />
                                 </label>
 
                                 <label>
-                                    Site web
+                                    {t('Site web')}
                                     <input
                                         type="url"
                                         name="siteWeb"
@@ -185,7 +188,7 @@ export function ProfilEntreprisePage() {
                                 </label>
 
                                 <label>
-                                    URL du logo
+                                    {t('URL du logo')}
                                     <input
                                         type="url"
                                         name="logoUrl"
@@ -196,12 +199,12 @@ export function ProfilEntreprisePage() {
                                 </label>
 
                                 <label>
-                                    Description
+                                    {t('Description')}
                                     <textarea
                                         name="description"
                                         value={form.description}
                                         onChange={handleChange}
-                                        placeholder="Description de l'entreprise"
+                                        placeholder={t("Description de l'entreprise")}
                                         rows="5"
                                         style={{
                                             minHeight: '120px',
@@ -219,37 +222,37 @@ export function ProfilEntreprisePage() {
                             <div className="form-actions">
                                 <button type="submit" className="primary-action" disabled={saving}>
                                     {saving
-                                        ? 'Enregistrement...'
+                                        ? t('Enregistrement...')
                                         : entreprise
-                                            ? 'Modifier le profil de l\u2019entreprise'
-                                            : 'Cr\u00e9er le profil de l\u2019entreprise'}
+                                            ? t('Modifier le profil de l’entreprise')
+                                            : t('Créer le profil de l’entreprise')}
                                 </button>
                             </div>
                         </form>
                     </div>
 
                     <div className="panel admin-list-panel">
-                        <h2>Aper&ccedil;u</h2>
+                        <h2>{t('Aperçu')}</h2>
 
                         {entreprise ? (
                             <div>
                                 <p>
-                                    <strong>Nom :</strong> {entreprise.nom}
+                                    <strong>{t('Nom :')}</strong> {entreprise.nom}
                                 </p>
                                 <p>
-                                    <strong>Secteur :</strong> {entreprise.secteur}
+                                    <strong>{t('Secteur :')}</strong> {entreprise.secteur}
                                 </p>
                                 <p>
-                                    <strong>Adresse :</strong> {entreprise.adresse}
+                                    <strong>{t('Adresse :')}</strong> {entreprise.adresse}
                                 </p>
                                 <p>
-                                    <strong>Site web :</strong> {entreprise.siteWeb || '-'}
+                                    <strong>{t('Site web :')}</strong> {entreprise.siteWeb || '-'}
                                 </p>
                                 <p>
-                                    <strong>Logo :</strong> {entreprise.logoUrl || '-'}
+                                    <strong>{t('Logo :')}</strong> {entreprise.logoUrl || '-'}
                                 </p>
                                 <p>
-                                    <strong>Description :</strong>
+                                    <strong>{t('Description :')}</strong>
                                 </p>
                                 <p style={{ whiteSpace: 'pre-wrap' }}>
                                     {entreprise.description || '-'}
@@ -258,7 +261,7 @@ export function ProfilEntreprisePage() {
                         ) : (
                             <div className="empty-state">
                                 <p>
-                                    Aucun profil d&rsquo;entreprise n&rsquo;a encore &eacute;t&eacute; cr&eacute;&eacute; pour cet employeur.
+                                    {t('Aucun profil d’entreprise n’a encore été créé pour cet employeur.')}
                                 </p>
                             </div>
                         )}

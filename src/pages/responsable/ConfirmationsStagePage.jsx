@@ -4,8 +4,10 @@ import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../hooks/useAuth';
 import { stageService } from '../../services/stageService';
 import { formatRole, formatStatus } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
 export function ConfirmationsStagePage() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [stages, setStages] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -47,7 +49,11 @@ export function ConfirmationsStagePage() {
     });
 
     setSelected(updated);
-    setMessage(`Confirmation ${decision.toLowerCase()} enregistrée.`);
+    setMessage(
+      decision === 'Accepte'
+        ? t('Confirmation acceptée enregistrée.')
+        : t('Confirmation refusée enregistrée.')
+    );
     await chargerStages();
   }
 
@@ -58,11 +64,10 @@ export function ConfirmationsStagePage() {
   return (
     <AppLayout>
       <section className="page-header">
-        <p className="page-kicker">Stages</p>
-        <h1>Confirmations de stage</h1>
+        <p className="page-kicker">{t('Stages')}</p>
+        <h1>{t('Confirmations de stage')}</h1>
         <p>
-          Confirmez séparément les stages afin d’officialiser le placement des
-          étudiants.
+          {t('Confirmez séparément les stages afin d’officialiser le placement des étudiants.')}
         </p>
       </section>
 
@@ -70,14 +75,14 @@ export function ConfirmationsStagePage() {
 
       <section className="admin-grid">
         <div className="panel admin-list-panel">
-          <h2>Stages</h2>
+          <h2>{t('Stages')}</h2>
 
-          {loading && <p>Chargement des stages...</p>}
+          {loading && <p>{t('Chargement des stages...')}</p>}
 
           {!loading && stages.length === 0 && (
             <div className="empty-state">
-              <h2>Aucun stage</h2>
-              <p>Aucun stage n’est disponible pour confirmation.</p>
+              <h2>{t('Aucun stage')}</h2>
+              <p>{t('Aucun stage n’est disponible pour confirmation.')}</p>
             </div>
           )}
 
@@ -86,18 +91,18 @@ export function ConfirmationsStagePage() {
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Étudiant</th>
-                    <th>Offre</th>
-                    <th>Statut</th>
-                    <th>Confirmations</th>
-                    <th>Action</th>
+                    <th>{t('Étudiant')}</th>
+                    <th>{t('Offre')}</th>
+                    <th>{t('Statut')}</th>
+                    <th>{t('Confirmations')}</th>
+                    <th>{t('Action')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {stages.map((stage) => (
                     <tr key={stage.idStage}>
                       <td>{stage.nomEtudiant}</td>
-                      <td>{stage.titreOffre ?? 'Offre non précisée'}</td>
+                      <td>{stage.titreOffre ?? t('Offre non précisée')}</td>
                       <td>
                         <span className="badge badge-muted">{formatStatus(stage.statut)}</span>
                       </td>
@@ -108,7 +113,7 @@ export function ConfirmationsStagePage() {
                           type="button"
                           onClick={() => ouvrirStage(stage.idStage)}
                         >
-                          Voir
+                          {t('Voir')}
                         </button>
                       </td>
                     </tr>
@@ -122,8 +127,8 @@ export function ConfirmationsStagePage() {
         <div className="panel">
           {!selected && (
             <div className="empty-state">
-              <h2>Détail du stage</h2>
-              <p>Sélectionnez un stage pour voir ses confirmations.</p>
+              <h2>{t('Détail du stage')}</h2>
+              <p>{t('Sélectionnez un stage pour voir ses confirmations.')}</p>
             </div>
           )}
 
@@ -131,39 +136,39 @@ export function ConfirmationsStagePage() {
             <>
               <h2>{selected.nomEtudiant}</h2>
               <p>
-                Statut : <strong>{formatStatus(selected.statut)}</strong>
+                {t('Statut :')} <strong>{formatStatus(selected.statut)}</strong>
               </p>
 
               <dl className="offre-detail__dl">
-                <dt>Offre de stage</dt>
-                <dd>{selected.titreOffre ?? 'Non précisée'}</dd>
+                <dt>{t('Offre de stage')}</dt>
+                <dd>{selected.titreOffre ?? t('Non précisée')}</dd>
 
 
-                <dt>Lieu</dt>
-                <dd>{selected.lieu ?? 'Non précisé'}</dd>
+                <dt>{t('Lieu')}</dt>
+                <dd>{selected.lieu ?? t('Non précisé')}</dd>
 
-                <dt>Superviseur en entreprise</dt>
-                <dd>{selected.superviseur ?? 'À définir'}</dd>
+                <dt>{t('Superviseur en entreprise')}</dt>
+                <dd>{selected.superviseur ?? t('À définir')}</dd>
 
-                <dt>Début</dt>
+                <dt>{t('Début')}</dt>
                 <dd>
                   {selected.dateDebut
                     ? formatDate(selected.dateDebut)
-                    : 'Non précisé'}
+                    : t('Non précisé')}
                 </dd>
 
-                <dt>Fin</dt>
+                <dt>{t('Fin')}</dt>
                 <dd>
                   {selected.dateFin
                     ? formatDate(selected.dateFin)
-                    : 'Non précisé'}
+                    : t('Non précisé')}
                 </dd>
               </dl>
 
-              <h3>Confirmations</h3>
+              <h3>{t('Confirmations')}</h3>
 
               {selected.confirmations.length === 0 ? (
-                <p>Aucune confirmation enregistrée.</p>
+                <p>{t('Aucune confirmation enregistrée.')}</p>
               ) : (
                 <div className="documents-liste">
                   {selected.confirmations.map((confirmation) => (
@@ -173,7 +178,7 @@ export function ConfirmationsStagePage() {
                     >
                       <div>
                         <strong>{formatRole(confirmation.typeConfirmation)}</strong>
-                        <p>{confirmation.motif ?? 'Aucun motif'}</p>
+                        <p>{confirmation.motif ?? t('Aucun motif')}</p>
                       </div>
                       <span className="badge badge-muted">
                         {formatStatus(confirmation.decision)}
@@ -185,12 +190,12 @@ export function ConfirmationsStagePage() {
 
               {confirmationDejaFaite(selected) ? (
                 <p className="notice notice-success">
-                  Votre confirmation est déjà enregistrée.
+                  {t('Votre confirmation est déjà enregistrée.')}
                 </p>
               ) : (
                 <form className="admin-form">
                   <label>
-                    Motif ou commentaire
+                    {t('Motif ou commentaire')}
                     <textarea
                       rows="4"
                       value={motif}
@@ -204,7 +209,7 @@ export function ConfirmationsStagePage() {
                       type="button"
                       onClick={() => confirmer('Accepte')}
                     >
-                      Confirmer
+                      {t('Confirmer')}
                     </button>
 
                     <button
@@ -212,7 +217,7 @@ export function ConfirmationsStagePage() {
                       type="button"
                       onClick={() => confirmer('Refuse')}
                     >
-                      Refuser
+                      {t('Refuser')}
                     </button>
                   </div>
                 </form>

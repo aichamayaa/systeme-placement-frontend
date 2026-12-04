@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { formatRole } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
 const createInitialState = {
   prenom: '',
   nom: '',
@@ -34,6 +35,7 @@ export function UserForm({
   onSubmit,
   onCancelEdit
 }) {
+  const { t } = useTranslation();
   const isEditMode = Boolean(userToEdit);
   const [form, setForm] = useState(createInitialState);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -102,7 +104,7 @@ export function UserForm({
     <form className="admin-form" onSubmit={handleSubmit}>
       <div className="form-grid">
         <label>
-          Prénom
+          {t('Prénom')}
           <input
             name="prenom"
             value={form.prenom}
@@ -112,7 +114,7 @@ export function UserForm({
         </label>
 
         <label>
-          Nom
+          {t('Nom')}
           <input
             name="nom"
             value={form.nom}
@@ -122,7 +124,7 @@ export function UserForm({
         </label>
 
         <label>
-          Courriel
+          {t('Courriel')}
           <input
             type="email"
             name="courriel"
@@ -134,7 +136,7 @@ export function UserForm({
 
         {!isEditMode && (
           <label>
-            {"Nom d'utilisateur"}
+            {t("Nom d'utilisateur")}
             <input
               name="nomUtilisateur"
               value={form.nomUtilisateur}
@@ -146,7 +148,7 @@ export function UserForm({
 
         {!isEditMode && (
           <label>
-            Mot de passe
+            {t('Mot de passe')}
             <input
               type="password"
               name="motDePasse"
@@ -158,7 +160,7 @@ export function UserForm({
         )}
 
         <label>
-          Rôle
+          {t('Rôle')}
           <select
             name="idRole"
             value={form.idRole}
@@ -175,13 +177,13 @@ export function UserForm({
 
         {isSuperAdmin && (
           <label>
-            Collège
+            {t('Collège')}
             <select
               name="idCollege"
               value={form.idCollege}
               onChange={handleChange}
             >
-              <option value="">Aucun collège / Super administrateur</option>
+              <option value="">{t('Aucun collège / Super administrateur')}</option>
 
               {colleges.map((college) => (
                 <option key={college.idCollege} value={college.idCollege}>
@@ -195,18 +197,17 @@ export function UserForm({
 
       {!isSuperAdmin && (
         <p className="form-help">
-          Votre compte administrateur rattache automatiquement les utilisateurs
-          à votre collège.
+          {t('Votre compte administrateur rattache automatiquement les utilisateurs à votre collège.')}
         </p>
       )}
 
       <div className="form-actions">
         <button className="primary-action" type="submit" disabled={isSubmitting}>
           {isSubmitting
-            ? 'Enregistrement...'
+            ? t('Enregistrement...')
             : isEditMode
-              ? 'Enregistrer les modifications'
-              : "Créer l'utilisateur"}
+              ? t('Enregistrer les modifications')
+              : t("Créer l'utilisateur")}
         </button>
 
         {isEditMode && (
@@ -216,7 +217,7 @@ export function UserForm({
             onClick={onCancelEdit}
             disabled={isSubmitting}
           >
-            Annuler
+            {t('Annuler')}
           </button>
         )}
       </div>

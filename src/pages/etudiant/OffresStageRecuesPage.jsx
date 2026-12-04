@@ -5,7 +5,8 @@ import {
   repondreOffreDirecte
 } from '../../services/offreStageDirecteService';
 import { formatDate } from '../../utils/formatDate';
-
+
+import { useTranslation } from 'react-i18next';
 const STATUT_LABELS = {
   Envoyee: 'En attente',
   Acceptee: 'Acceptée',
@@ -21,6 +22,7 @@ const STATUT_BADGE = {
 };
 
 export function OffresStageRecuesPage() {
+  const { t } = useTranslation();
   const [offres, setOffres] = useState([]);
   const [offreOuverte, setOffreOuverte] = useState(null);
   const [chargement, setChargement] = useState(true);
@@ -35,7 +37,7 @@ export function OffresStageRecuesPage() {
       setOffres(data);
       setErreur(null);
     } catch {
-      setErreur('Impossible de récupérer vos offres de stage.');
+      setErreur(t('Impossible de récupérer vos offres de stage.'));
     } finally {
       setChargement(false);
     }
@@ -46,7 +48,7 @@ export function OffresStageRecuesPage() {
   }, []);
 
   async function handleRepondre(id, accepte) {
-    const reponse = window.prompt("Message pour l'employeur (optionnel) :", '');
+    const reponse = window.prompt(t("Message pour l'employeur (optionnel) :"), '');
 
     if (reponse === null) {
       return;
@@ -54,38 +56,36 @@ export function OffresStageRecuesPage() {
 
     try {
       await repondreOffreDirecte(id, accepte, reponse || null);
-      setMessage(accepte ? 'Offre acceptée.' : 'Offre refusée.');
+      setMessage(accepte ? t('Offre acceptée.') : t('Offre refusée.'));
       charger();
     } catch {
-      setErreur("Impossible d'envoyer votre réponse.");
+      setErreur(t("Impossible d'envoyer votre réponse."));
     }
   }
 
   function getTitreOffre(offre) {
-    return offre.titreOffreStage || 'Offre de stage directe';
+    return offre.titreOffreStage || t('Offre de stage directe');
   }
 
   return (
     <AppLayout>
       <div className="page-header">
-        <p className="page-kicker">Espace étudiant</p>
-        <h1>Offres de stage reçues</h1>
+        <p className="page-kicker">{t('Espace étudiant')}</p>
+        <h1>{t('Offres de stage reçues')}</h1>
         <p>
-          Consultez les offres de stage directes qui vous sont proposées et
-          répondez-y.
+          {t('Consultez les offres de stage directes qui vous sont proposées et répondez-y.')}
         </p>
       </div>
 
       {message && <p className="notice notice-success">{message}</p>}
       {erreur && <p className="notice notice-error">{erreur}</p>}
-      {chargement && <p>Chargement...</p>}
+      {chargement && <p>{t('Chargement...')}</p>}
 
       {!chargement && offres.length === 0 && (
         <div className="empty-state">
-          <h2>Aucune offre reçue</h2>
+          <h2>{t('Aucune offre reçue')}</h2>
           <p>
-            Aucun employeur ne vous a proposé de stage directement pour le
-            moment.
+            {t('Aucun employeur ne vous a proposé de stage directement pour le moment.')}
           </p>
         </div>
       )}
@@ -95,12 +95,12 @@ export function OffresStageRecuesPage() {
           <table className="table">
             <thead>
               <tr>
-                <th>Offre</th>
-                <th>Conditions</th>
-                <th>Début</th>
-                <th>Fin</th>
-                <th>Statut</th>
-                <th>Actions</th>
+                <th>{t('Offre')}</th>
+                <th>{t('Conditions')}</th>
+                <th>{t('Début')}</th>
+                <th>{t('Fin')}</th>
+                <th>{t('Statut')}</th>
+                <th>{t('Actions')}</th>
               </tr>
             </thead>
 
@@ -137,7 +137,7 @@ export function OffresStageRecuesPage() {
                         STATUT_BADGE[offre.statut] ?? 'badge-muted'
                       }`}
                     >
-                      {STATUT_LABELS[offre.statut] ?? offre.statut}
+                      {t(STATUT_LABELS[offre.statut] ?? offre.statut)}
                     </span>
                   </td>
 
@@ -151,7 +151,7 @@ export function OffresStageRecuesPage() {
                             handleRepondre(offre.idOffreDirecte, true)
                           }
                         >
-                          Accepter
+                          {t('Accepter')}
                         </button>
 
                         <button
@@ -161,7 +161,7 @@ export function OffresStageRecuesPage() {
                             handleRepondre(offre.idOffreDirecte, false)
                           }
                         >
-                          Refuser
+                          {t('Refuser')}
                         </button>
                       </div>
                     ) : (
@@ -179,12 +179,12 @@ export function OffresStageRecuesPage() {
         <section className="panel" style={{ marginTop: '24px' }}>
           <div className="candidature-detail__header">
             <div>
-              <p className="page-kicker">Détail de l&apos;offre</p>
+              <p className="page-kicker">{t("Détail de l'offre")}</p>
               <h2 className="candidature-detail__nom">
                 {getTitreOffre(offreOuverte)}
               </h2>
               <p className="candidature-detail__email">
-                {offreOuverte.villeOffreStage || 'Lieu à confirmer'}
+                {offreOuverte.villeOffreStage || t('Lieu à confirmer')}
               </p>
             </div>
 
@@ -193,53 +193,53 @@ export function OffresStageRecuesPage() {
               className="secondary-action"
               onClick={() => setOffreOuverte(null)}
             >
-              Fermer
+              {t('Fermer')}
             </button>
           </div>
 
           <dl className="offre-detail__dl">
-            <dt>Description</dt>
+            <dt>{t('Description')}</dt>
             <dd>
               {offreOuverte.descriptionOffreStage ||
-                'Aucune description liée à une offre publiée.'}
+                t('Aucune description liée à une offre publiée.')}
             </dd>
 
-            <dt>Conditions proposées</dt>
+            <dt>{t('Conditions proposées')}</dt>
             <dd>{offreOuverte.conditions}</dd>
 
-            <dt>Adresse</dt>
-            <dd>{offreOuverte.adresseOffreStage || 'Non précisée'}</dd>
+            <dt>{t('Adresse')}</dt>
+            <dd>{offreOuverte.adresseOffreStage || t('Non précisée')}</dd>
 
-            <dt>Session</dt>
-            <dd>{offreOuverte.sessionStage || 'Non précisée'}</dd>
+            <dt>{t('Session')}</dt>
+            <dd>{offreOuverte.sessionStage || t('Non précisée')}</dd>
 
-            <dt>Durée</dt>
+            <dt>{t('Durée')}</dt>
             <dd>
               {offreOuverte.dureeHeuresParSemaine
-                ? `${offreOuverte.dureeHeuresParSemaine} h / semaine`
-                : 'Non précisée'}
+                ? t('{{dureeHeuresParSemaine}} h / semaine', { dureeHeuresParSemaine: offreOuverte.dureeHeuresParSemaine })
+                : t('Non précisée')}
             </dd>
 
-            <dt>Rémunération</dt>
+            <dt>{t('Rémunération')}</dt>
             <dd>
               {offreOuverte.remuneration != null
                 ? `${offreOuverte.remuneration} $`
-                : 'Non précisée'}
+                : t('Non précisée')}
             </dd>
 
-            <dt>Date proposée</dt>
+            <dt>{t('Date proposée')}</dt>
             <dd>
               {offreOuverte.dateDebutProposee
                 ? formatDate(offreOuverte.dateDebutProposee)
                 : '—'}{' '}
-              au{' '}
+              {t('au')}{' '}
               {offreOuverte.dateFinProposee
                 ? formatDate(offreOuverte.dateFinProposee)
                 : '—'}
             </dd>
 
-            <dt>Commentaire</dt>
-            <dd>{offreOuverte.commentaire || 'Aucun commentaire.'}</dd>
+            <dt>{t('Commentaire')}</dt>
+            <dd>{offreOuverte.commentaire || t('Aucun commentaire.')}</dd>
           </dl>
         </section>
       )}

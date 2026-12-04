@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
 export function RolesPage() {
-  return <h1>Gestion des rôles</h1>;
+  const { t } = useTranslation();
+  return <h1>{t('Gestion des rôles')}</h1>;
 }

@@ -1,4 +1,10 @@
-﻿function parseCalendarDate(value) {
+﻿import { langueCourante } from '../i18n';
+
+function localeDate() {
+    return langueCourante() === 'en' ? 'en-CA' : 'fr-CA';
+}
+
+function parseCalendarDate(value) {
     if (typeof value !== 'string') {
         return null;
     }
@@ -43,7 +49,7 @@ export function formatDate(value) {
         return '';
     }
 
-    return new Intl.DateTimeFormat('fr-CA', {
+    return new Intl.DateTimeFormat(localeDate(), {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -57,7 +63,7 @@ export function formatDateTime(value) {
         return '';
     }
 
-    return new Intl.DateTimeFormat('fr-CA', {
+    return new Intl.DateTimeFormat(localeDate(), {
         year: 'numeric',
         month: 'long',
         day: 'numeric',

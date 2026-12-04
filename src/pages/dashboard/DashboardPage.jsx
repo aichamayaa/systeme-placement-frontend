@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { useAuth } from '../../hooks/useAuth';
 import { formatRole } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
 const ADMIN_ROLES = ['SuperAdministrateur', 'Administrateur'];
 
 export function DashboardPage() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const role = user?.role;
@@ -21,17 +23,16 @@ export function DashboardPage() {
     <AppLayout>
       <section className="dashboard-hero">
         <div>
-          <p className="page-kicker">Tableau de bord</p>
-          <h1>Bienvenue, {user?.prenom}</h1>
+          <p className="page-kicker">{t('Tableau de bord')}</p>
+          <h1>{t('Bienvenue,')} {user?.prenom}</h1>
           <p>
-            Consultez rapidement les sections disponibles selon votre rôle dans
-            le système de placement.
+            {t('Consultez rapidement les sections disponibles selon votre rôle dans le système de placement.')}
           </p>
         </div>
 
         {!isEtudiant && (
           <div className="dashboard-role-card">
-            <span>Rôle actif</span>
+            <span>{t('Rôle actif')}</span>
             <strong>{formatRole(user?.role)}</strong>
           </div>
         )}
@@ -41,10 +42,9 @@ export function DashboardPage() {
         {canManageUsers && (
           <Link className="dashboard-card dashboard-link" to="/admin/users">
            
-            <h2>Gestion des utilisateurs</h2>
+            <h2>{t('Gestion des utilisateurs')}</h2>
             <p>
-              Créer, modifier, activer ou désactiver les comptes de la
-              plateforme.
+              {t('Créer, modifier, activer ou désactiver les comptes de la plateforme.')}
             </p>
           </Link>
         )}
@@ -54,10 +54,9 @@ export function DashboardPage() {
         {isSuperAdmin && (
           <Link className="dashboard-card dashboard-link" to="/admin/colleges">
             
-            <h2>Gestion des cégeps</h2>
+            <h2>{t('Gestion des cégeps')}</h2>
             <p>
-              Créer, modifier ou désactiver les cégeps participants de la
-              plateforme.
+              {t('Créer, modifier ou désactiver les cégeps participants de la plateforme.')}
             </p>
           </Link>
         )}
@@ -67,9 +66,9 @@ export function DashboardPage() {
             className="dashboard-card dashboard-link"
             to="/admin/domaines-etudes" >
             
-            <h2>Domaines d’études</h2>
+            <h2>{t('Domaines d’études')}</h2>
             <p>
-              Ajouter, modifier ou désactiver les domaines d’études du cégep.
+              {t('Ajouter, modifier ou désactiver les domaines d’études du cégep.')}
             </p>
           </Link>
         )}
@@ -80,16 +79,16 @@ export function DashboardPage() {
             to="/employeur/profil-entreprise"
           >
             
-            <h2>Profil entreprise</h2>
-            <p>Compléter ou modifier les informations de votre entreprise.</p>
+            <h2>{t('Profil entreprise')}</h2>
+            <p>{t('Compléter ou modifier les informations de votre entreprise.')}</p>
           </Link>
         )}
 
         {isEmployeur && (
           <Link className="dashboard-card dashboard-link" to="/employeur/offres">
            
-            <h2>Mes offres</h2>
-            <p>Créer et modifier vos offres d’emploi ou de stage.</p>
+            <h2>{t('Mes offres')}</h2>
+            <p>{t('Créer et modifier vos offres d’emploi ou de stage.')}</p>
           </Link>
         )}
 
@@ -99,10 +98,9 @@ export function DashboardPage() {
             to="/employeur/candidatures"
           >
            
-            <h2>Candidatures reçues</h2>
+            <h2>{t('Candidatures reçues')}</h2>
             <p>
-              Consulter les candidats, changer leur statut et voir les
-              documents.
+              {t('Consulter les candidats, changer leur statut et voir les documents.')}
             </p>
           </Link>
         )}
@@ -113,8 +111,8 @@ export function DashboardPage() {
             to="/employeur/demandes-stage"
           >
             
-            <h2>Demandes de stage</h2>
-            <p>Consulter les demandes de stage des étudiants.</p>
+            <h2>{t('Demandes de stage')}</h2>
+            <p>{t('Consulter les demandes de stage des étudiants.')}</p>
           </Link>
         )}
 
@@ -124,8 +122,8 @@ export function DashboardPage() {
             to="/employeur/offres-stage-directes"
           >
            
-            <h2>Offres de stage directes</h2>
-            <p>Proposer un stage directement à un étudiant.</p>
+            <h2>{t('Offres de stage directes')}</h2>
+            <p>{t('Proposer un stage directement à un étudiant.')}</p>
           </Link>
         )}
 
@@ -135,16 +133,16 @@ export function DashboardPage() {
             to="/stages/confirmations"
           >
            
-            <h2>Confirmations de stage</h2>
-            <p>Confirmer ou refuser un stage afin d’officialiser le placement.</p>
+            <h2>{t('Confirmations de stage')}</h2>
+            <p>{t('Confirmer ou refuser un stage afin d’officialiser le placement.')}</p>
           </Link>
         )}
 
         {isEmployeur && (
           <Link className="dashboard-card dashboard-link" to="/notifications">
             
-            <h2>Notifications</h2>
-            <p>Être averti des nouvelles candidatures et réponses reçues.</p>
+            <h2>{t('Notifications')}</h2>
+            <p>{t('Être averti des nouvelles candidatures et réponses reçues.')}</p>
           </Link>
         )}
 
@@ -153,9 +151,9 @@ export function DashboardPage() {
     className="dashboard-card dashboard-link"
     to="/employeur/recommandations-recues"
   >
-    <h2>Recommandations reçues</h2>
+    <h2>{t('Recommandations reçues')}</h2>
     <p>
-      Consultez les étudiants recommandés par les responsables de stage.
+      {t('Consultez les étudiants recommandés par les responsables de stage.')}
     </p>
   </Link>
 )}
@@ -163,32 +161,32 @@ export function DashboardPage() {
         {isEtudiant && (
           <Link className="dashboard-card dashboard-link" to="/recherche-offres">
             
-            <h2>Rechercher des offres</h2>
-            <p>Trouver un emploi ou un stage et postuler.</p>
+            <h2>{t('Rechercher des offres')}</h2>
+            <p>{t('Trouver un emploi ou un stage et postuler.')}</p>
           </Link>
         )}
 
         {isEtudiant && (
           <Link className="dashboard-card dashboard-link" to="/statut-offre">
            
-            <h2>Statut d’une offre</h2>
-            <p>Consulter les offres et leur statut actuel.</p>
+            <h2>{t('Statut d’une offre')}</h2>
+            <p>{t('Consulter les offres et leur statut actuel.')}</p>
           </Link>
         )}
 
         {isEtudiant && (
           <Link className="dashboard-card dashboard-link" to="/mes-candidatures">
             
-            <h2>Mes candidatures</h2>
-            <p>Voir les offres auxquelles vous avez postulé.</p>
+            <h2>{t('Mes candidatures')}</h2>
+            <p>{t('Voir les offres auxquelles vous avez postulé.')}</p>
           </Link>
         )}
 
         {isEtudiant && (
           <Link className="dashboard-card dashboard-link" to="/demande-stage">
             
-            <h2>Demande de stage</h2>
-            <p>Formuler une demande de stage dans un domaine d’études.</p>
+            <h2>{t('Demande de stage')}</h2>
+            <p>{t('Formuler une demande de stage dans un domaine d’études.')}</p>
           </Link>
         )}
 
@@ -198,24 +196,24 @@ export function DashboardPage() {
             to="/offres-stage-recues"
           >
            
-            <h2>Offres de stage reçues</h2>
-            <p>Consulter les offres de stage directes et y répondre.</p>
+            <h2>{t('Offres de stage reçues')}</h2>
+            <p>{t('Consulter les offres de stage directes et y répondre.')}</p>
           </Link>
         )}
 
         {isEtudiant && (
           <Link className="dashboard-card dashboard-link" to="/mes-demarches">
             
-            <h2>Mes démarches</h2>
-            <p>Voir les suivis, appels ou rencontres ajoutés par le responsable.</p>
+            <h2>{t('Mes démarches')}</h2>
+            <p>{t('Voir les suivis, appels ou rencontres ajoutés par le responsable.')}</p>
           </Link>
         )}
 
         {isEtudiant && (
           <Link className="dashboard-card dashboard-link" to="/notifications">
             
-            <h2>Notifications</h2>
-            <p>Consulter les confirmations liées aux emplois et les avis reçus.</p>
+            <h2>{t('Notifications')}</h2>
+            <p>{t('Consulter les confirmations liées aux emplois et les avis reçus.')}</p>
           </Link>
         )}
 
@@ -225,8 +223,8 @@ export function DashboardPage() {
             to="/responsable/suivi-etudiants"
           >
             
-            <h2>Suivi des étudiants</h2>
-            <p>Consulter les étudiants et suivre leurs démarches.</p>
+            <h2>{t('Suivi des étudiants')}</h2>
+            <p>{t('Consulter les étudiants et suivre leurs démarches.')}</p>
           </Link>
         )}
 
@@ -236,8 +234,8 @@ export function DashboardPage() {
             to="/responsable/recommandations"
           >
             
-            <h2>Recommandation</h2>
-            <p>Rédiger ou consulter les recommandations destinées aux étudiants.</p>
+            <h2>{t('Recommandation')}</h2>
+            <p>{t('Rédiger ou consulter les recommandations destinées aux étudiants.')}</p>
           </Link>
         )}
 
@@ -247,15 +245,15 @@ export function DashboardPage() {
             to="/stages/confirmations"
           >
 
-            <h2>Confirmations de stage</h2>
-            <p>Confirmer ou refuser un stage afin d’officialiser le placement.</p>
+            <h2>{t('Confirmations de stage')}</h2>
+            <p>{t('Confirmer ou refuser un stage afin d’officialiser le placement.')}</p>
           </Link>
         )}
 
         {isResponsableStage && (
           <Link className="dashboard-card dashboard-link" to="/notifications">
-            <h2>Notifications</h2>
-            <p>Consulter les avis et évènements liés au suivi des stages.</p>
+            <h2>{t('Notifications')}</h2>
+            <p>{t('Consulter les avis et évènements liés au suivi des stages.')}</p>
           </Link>
         )}
 

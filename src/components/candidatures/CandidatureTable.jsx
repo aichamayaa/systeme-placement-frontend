@@ -1,5 +1,6 @@
 import { formatDate } from '../../utils/formatDate';
-
+
+import { useTranslation } from 'react-i18next';
 const STATUTS = ['EnAttente', 'Vue', 'Acceptee', 'Refusee'];
 
 const STATUT_LABELS = {
@@ -23,11 +24,12 @@ export function CandidatureTable({
     onConfirmerEmploi, // Ajout
     isOffreEmploi // Ajout
 }) {
+    const { t } = useTranslation();
     if (!candidatures || candidatures.length === 0) {
         return (
             <div className="empty-state">
-                <h2>Aucune candidature reçue</h2>
-                <p>Les candidatures apparaîtront ici dès qu’un étudiant postulera.</p>
+                <h2>{t('Aucune candidature reçue')}</h2>
+                <p>{t('Les candidatures apparaîtront ici dès qu’un étudiant postulera.')}</p>
             </div>
         );
     }
@@ -37,13 +39,13 @@ export function CandidatureTable({
             <table className="table">
                 <thead>
                     <tr>
-                        <th>Candidat</th>
-                        <th>Courriel</th>
-                        <th>Date</th>
-                        <th>CV</th>
-                        <th>Lettre</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+                        <th>{t('Candidat')}</th>
+                        <th>{t('Courriel')}</th>
+                        <th>{t('Date')}</th>
+                        <th>{t('CV')}</th>
+                        <th>{t('Lettre')}</th>
+                        <th>{t('Statut')}</th>
+                        <th>{t('Actions')}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -60,11 +62,11 @@ export function CandidatureTable({
                             </td>
                             <td>{c.courrielEtudiant ?? c.emailEtudiant ?? '-'}</td> {/* Modification ici */}
                             <td>{formatDate(c.dateCandidature)}</td>
-                            <td>{c.acv ? 'Oui' : 'Non'}</td>
-                            <td>{c.aLettreMotivation ? 'Oui' : 'Non'}</td>
+                            <td>{c.acv ? t('Oui') : t('Non')}</td>
+                            <td>{c.aLettreMotivation ? t('Oui') : t('Non')}</td>
                             <td>
                                 <span className={`badge ${STATUT_BADGE[c.statut] ?? 'badge-muted'}`}>
-                                    {STATUT_LABELS[c.statut] ?? c.statut}
+                                    {t(STATUT_LABELS[c.statut] ?? c.statut)}
                                 </span>
                             </td>
                             <td>
@@ -74,7 +76,7 @@ export function CandidatureTable({
                                         className="table-action secondary-table-action"
                                         onClick={() => onVoirDetail(c.idCandidature)}
                                     >
-                                        Détail
+                                        {t('Détail')}
                                     </button>
 
                                     <select
@@ -83,7 +85,7 @@ export function CandidatureTable({
                                         disabled={c.emploiConfirme}
                                         title={
                                             c.emploiConfirme
-                                                ? "Le statut ne peut plus être modifié après la confirmation de l'emploi."
+                                                ? t("Le statut ne peut plus être modifié après la confirmation de l'emploi.")
                                                 : undefined
                                         }
                                         onChange={(e) =>
@@ -91,7 +93,7 @@ export function CandidatureTable({
                                         }
                                     >
                                         {STATUTS.map((s) => (
-                                            <option key={s} value={s}>{STATUT_LABELS[s]}</option>
+                                            <option key={s} value={s}>{t(STATUT_LABELS[s])}</option>
                                         ))}
                                     </select>
 
@@ -105,13 +107,13 @@ export function CandidatureTable({
                                                     onConfirmerEmploi(c.idCandidature)
                                                 }
                                             >
-                                                Confirmer l&#39;emploi
+                                                {t("Confirmer l'emploi")}
                                             </button>
                                         )}
 
                                     {isOffreEmploi && c.emploiConfirme && (
                                         <span className="badge badge-success">
-                                            Emploi confirmé
+                                            {t('Emploi confirmé')}
                                         </span>
                                     )}
                                 </div>

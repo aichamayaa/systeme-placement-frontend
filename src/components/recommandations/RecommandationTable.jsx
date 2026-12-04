@@ -1,8 +1,10 @@
 import { formatDate } from '../../utils/formatDate';
-
+
+import { useTranslation } from 'react-i18next';
 export function RecommandationTable({ recommandations }) {
+  const { t } = useTranslation();
   if (!recommandations || recommandations.length === 0) {
-    return <p>Aucune recommandation envoyée pour cet étudiant.</p>;
+    return <p>{t('Aucune recommandation envoyée pour cet étudiant.')}</p>;
   }
 
   return (
@@ -10,9 +12,9 @@ export function RecommandationTable({ recommandations }) {
       <table className="table">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Commentaire</th>
-            <th>Lettre</th>
+            <th>{t('Date')}</th>
+            <th>{t('Commentaire')}</th>
+            <th>{t('Lettre')}</th>
           </tr>
         </thead>
 
@@ -20,7 +22,7 @@ export function RecommandationTable({ recommandations }) {
           {recommandations.map((r) => (
             <tr key={r.idRecommandation}>
               <td>{formatDate(r.dateCreation)}</td>
-              <td>{r.commentaire || 'Aucun commentaire'}</td>
+              <td>{r.commentaire || t('Aucun commentaire')}</td>
               <td>
                 {r.aLettre ? (
                   <a
@@ -29,10 +31,10 @@ export function RecommandationTable({ recommandations }) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Voir la lettre
+                    {t('Voir la lettre')}
                   </a>
                 ) : (
-                  'Aucune'
+                  t('Aucune')
                 )}
               </td>
             </tr>

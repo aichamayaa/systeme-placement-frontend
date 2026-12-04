@@ -1,7 +1,8 @@
 
 import { formatDate } from '../../utils/formatDate';
 import { telechargerDocument } from '../../services/candidatureService';
-
+
+import { useTranslation } from 'react-i18next';
 const STATUT_LABELS = {
     EnAttente: 'En attente',
     Vue: 'Vue',
@@ -16,6 +17,7 @@ const TYPE_LABELS = {
 };
 
 export function CandidatureDetail({ candidature, onRetour }) {
+    const { t } = useTranslation();
     if (!candidature) return null;
 
     return (
@@ -26,7 +28,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
                 style={{ marginBottom: '20px' }}
                 onClick={onRetour}
             >
-                Retour aux candidatures
+                {t('Retour aux candidatures')}
             </button>
 
             <div
@@ -48,7 +50,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
                         color: '#ffffff',
                     }}
                 >
-                    Offre
+                    {t('Offre')}
                 </p>
 
                 <h2
@@ -69,7 +71,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
                         color: '#ffffff',
                     }}
                 >
-                    Candidature reçue le {formatDate(candidature.dateCandidature)}
+                    {t('Candidature reçue le')} {formatDate(candidature.dateCandidature)}
                 </p>
             </div>
 
@@ -100,13 +102,13 @@ export function CandidatureDetail({ candidature, onRetour }) {
                                 : 'badge-muted'
                         }`}
                     >
-                        {STATUT_LABELS[candidature.statut] ?? candidature.statut}
+                        {t(STATUT_LABELS[candidature.statut] ?? candidature.statut)}
                     </span>
                 </div>
 
                 {candidature.messageMotivation && (
                     <div className="candidature-detail__message">
-                        <h3>Message de motivation</h3>
+                        <h3>{t('Message de motivation')}</h3>
                         <p style={{ whiteSpace: 'pre-wrap' }}>
                             {candidature.messageMotivation}
                         </p>
@@ -115,7 +117,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
 
                 {candidature.messageReponseEmployeur && (
                     <div className="candidature-detail__message">
-                        <h3>Réponse de l&apos;employeur</h3>
+                        <h3>{t("Réponse de l'employeur")}</h3>
 
                         <p style={{ whiteSpace: 'pre-wrap' }}>
                             {candidature.messageReponseEmployeur}
@@ -123,7 +125,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
 
                         {candidature.dateReponseEmployeur && (
                             <p className="candidature-detail__date">
-                                Réponse envoyée le{' '}
+                                {t('Réponse envoyée le')}{' '}
                                 {formatDate(candidature.dateReponseEmployeur)}
                             </p>
                         )}
@@ -132,16 +134,16 @@ export function CandidatureDetail({ candidature, onRetour }) {
 
                 {candidature.emploiConfirme && (
                     <div className="candidature-detail__message">
-                        <h3>Confirmation de l&apos;emploi</h3>
+                        <h3>{t("Confirmation de l'emploi")}</h3>
 
                         <p style={{ whiteSpace: 'pre-wrap' }}>
                             {candidature.messageConfirmationEmploi ||
-                                "Emploi confirmé par l'employeur."}
+                                t("Emploi confirmé par l'employeur.")}
                         </p>
 
                         {candidature.dateConfirmationEmploi && (
                             <p className="candidature-detail__date">
-                                Emploi confirmé le{' '}
+                                {t('Emploi confirmé le')}{' '}
                                 {formatDate(candidature.dateConfirmationEmploi)}
                             </p>
                         )}
@@ -150,14 +152,14 @@ export function CandidatureDetail({ candidature, onRetour }) {
 
                 {candidature.documents?.length > 0 && (
                     <div className="candidature-detail__documents">
-                        <h3>Documents</h3>
+                        <h3>{t('Documents')}</h3>
 
                         <div className="documents-liste">
                             {candidature.documents.map((doc) => (
                                 <div key={doc.idDocument} className="document-item">
                                     <div className="document-item__info">
                                         <span className="document-item__type">
-                                            {TYPE_LABELS[doc.typeDocument] ?? doc.typeDocument}
+                                            {t(TYPE_LABELS[doc.typeDocument] ?? doc.typeDocument)}
                                         </span>
 
                                         <span className="document-item__nom">
@@ -165,7 +167,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
                                         </span>
 
                                         <span className="document-item__taille">
-                                            {(doc.tailleFichier / 1024).toFixed(0)} Ko
+                                            {(doc.tailleFichier / 1024).toFixed(0)} {t('Ko')}
                                         </span>
                                     </div>
 
@@ -179,7 +181,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
                                             )
                                         }
                                     >
-                                        Télécharger
+                                        {t('Télécharger')}
                                     </button>
                                 </div>
                             ))}
@@ -189,7 +191,7 @@ export function CandidatureDetail({ candidature, onRetour }) {
 
                 {(!candidature.documents || candidature.documents.length === 0) && (
                     <p className="candidature-detail__no-doc">
-                        Aucun document joint.
+                        {t('Aucun document joint.')}
                     </p>
                 )}
             </div>

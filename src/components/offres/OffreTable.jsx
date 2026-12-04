@@ -1,12 +1,14 @@
 import { formatDate } from '../../utils/formatDate';
 import { formatStatus } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
 export function OffreTable({ offres, onVoir, onModifier, onSupprimer, isEmployeur }) {
+  const { t } = useTranslation();
   if (!offres || offres.length === 0) {
     return (
       <div className="empty-state">
-        <h2>Aucune offre trouvée</h2>
-        <p>Créez votre première offre avec le bouton ci-dessus.</p>
+        <h2>{t('Aucune offre trouvée')}</h2>
+        <p>{t('Créez votre première offre avec le bouton ci-dessus.')}</p>
       </div>
     );
   }
@@ -16,13 +18,13 @@ export function OffreTable({ offres, onVoir, onModifier, onSupprimer, isEmployeu
       <table className="table">
         <thead>
           <tr>
-            <th>Titre</th>
-            <th>Type</th>
-            <th>Ville</th>
-            <th>Statut</th>
-            <th>Publication</th>
-            <th>Expiration</th>
-            {isEmployeur && <th>Actions</th>}
+            <th>{t('Titre')}</th>
+            <th>{t('Type')}</th>
+            <th>{t('Ville')}</th>
+            <th>{t('Statut')}</th>
+            <th>{t('Publication')}</th>
+            <th>{t('Expiration')}</th>
+            {isEmployeur && <th>{t('Actions')}</th>}
           </tr>
         </thead>
         <tbody>
@@ -58,18 +60,18 @@ export function OffreTable({ offres, onVoir, onModifier, onSupprimer, isEmployeu
                       className="table-action secondary-table-action"
                       onClick={() => onModifier(offre)}
                     >
-                      Modifier
+                      {t('Modifier')}
                     </button>
                     <button
                       type="button"
                       className="table-action danger-action"
                       onClick={() => {
-                        if (window.confirm('Supprimer cette offre ?')) {
+                        if (window.confirm(t('Supprimer cette offre ?'))) {
                           onSupprimer(offre.idOffre);
                         }
                       }}
                     >
-                      Supprimer
+                      {t('Supprimer')}
                     </button>
                   </div>
                 </td>

@@ -6,7 +6,9 @@ import {
   getColleges,
   updateCollege
 } from '../../services/collegeService';
-
+
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 const initialForm = {
   nom: '',
   ville: '',
@@ -27,10 +29,11 @@ function getErrorMessage(error) {
     return Object.values(data.errors).flat().join(' ');
   }
 
-  return data?.message ?? data?.title ?? 'Une erreur est survenue.';
+  return data?.message ?? data?.title ?? i18n.t('Une erreur est survenue.');
 }
 
 export function CollegesPage() {
+  const { t } = useTranslation();
   const [colleges, setColleges] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [selectedCollege, setSelectedCollege] = useState(null);
@@ -47,7 +50,7 @@ export function CollegesPage() {
       const data = await getColleges();
       setColleges(data);
     } catch (e) {
-      setError(getErrorMessage(e) || 'Impossible de charger les cégeps.');
+      setError(getErrorMessage(e) || t('Impossible de charger les cégeps.'));
     } finally {
       setLoading(false);
     }
@@ -112,7 +115,7 @@ export function CollegesPage() {
     };
 
     if (!payload.nom || !payload.ville) {
-      setError('Le nom et la ville du cégep sont obligatoires.');
+      setError(t('Le nom et la ville du cégep sont obligatoires.'));
       setSaving(false);
       return;
     }
@@ -120,10 +123,10 @@ export function CollegesPage() {
     try {
       if (selectedCollege) {
         await updateCollege(selectedCollege.idCollege, payload);
-        setMessage('Cégep modifié avec succès.');
+        setMessage(t('Cégep modifié avec succès.'));
       } else {
         await createCollege(payload);
-        setMessage('Cégep créé avec succès.');
+        setMessage(t('Cégep créé avec succès.'));
       }
 
       setSelectedCollege(null);
@@ -138,7 +141,7 @@ export function CollegesPage() {
 
   async function handleDelete(college) {
     const confirmation = window.confirm(
-      `Désactiver le cégep "${college.nom}" ?`
+      t('Désactiver le cégep "{{nom}}" ?', { nom: college.nom })
     );
 
     if (!confirmation) return;
@@ -148,7 +151,7 @@ export function CollegesPage() {
 
     try {
       await deleteCollege(college.idCollege);
-      setMessage('Cégep désactivé avec succès.');
+      setMessage(t('Cégep désactivé avec succès.'));
       await loadColleges();
     } catch (e) {
       setError(getErrorMessage(e));
@@ -159,10 +162,10 @@ export function CollegesPage() {
     <AppLayout>
       <section className="page-header">
         <div>
-          <p className="page-kicker">Administration</p>
-          <h1>Gestion des cégeps</h1>
+          <p className="page-kicker">{t('Administration')}</p>
+          <h1>{t('Gestion des cégeps')}</h1>
           <p>
-            Créez, modifiez et personnalisez les cégeps participants de la plateforme.
+            {t('Créez, modifiez et personnalisez les cégeps participants de la plateforme.')}
           </p>
         </div>
       </section>
@@ -173,35 +176,35 @@ export function CollegesPage() {
       <section className="admin-grid">
         <div className="panel">
           <h2>
-            {selectedCollege ? 'Modifier un cégep' : 'Créer un cégep'}
+            {selectedCollege ? t('Modifier un cégep') : t('Créer un cégep')}
           </h2>
 
           <form onSubmit={handleSubmit} className="admin-form">
             <div className="form-grid">
               <label>
-                Nom
+                {t('Nom')}
                 <input
                   type="text"
                   name="nom"
                   value={form.nom}
                   onChange={handleChange}
-                  placeholder="Ex. Cégep Gérald-Godin"
+                  placeholder={t('Ex. Cégep Gérald-Godin')}
                 />
               </label>
 
               <label>
-                Ville
+                {t('Ville')}
                 <input
                   type="text"
                   name="ville"
                   value={form.ville}
                   onChange={handleChange}
-                  placeholder="Ex. Montréal"
+                  placeholder={t('Ex. Montréal')}
                 />
               </label>
 
               <label>
-                URL du logo
+                {t('URL du logo')}
                 <input
                   type="text"
                   name="logoUrl"
@@ -213,7 +216,7 @@ export function CollegesPage() {
 
               <div className="theme-form-grid">
                 <label>
-                  Primaire
+                  {t('Primaire')}
                   <input
                     type="color"
                     name="couleurPrimaire"
@@ -223,7 +226,7 @@ export function CollegesPage() {
                 </label>
 
                 <label>
-                  Primaire foncée
+                  {t('Primaire foncée')}
                   <input
                     type="color"
                     name="couleurPrimaireFoncee"
@@ -233,7 +236,7 @@ export function CollegesPage() {
                 </label>
 
                 <label>
-                  Secondaire
+                  {t('Secondaire')}
                   <input
                     type="color"
                     name="couleurSecondaire"
@@ -243,7 +246,7 @@ export function CollegesPage() {
                 </label>
 
                 <label>
-                  Accent
+                  {t('Accent')}
                   <input
                     type="color"
                     name="couleurAccent"
@@ -253,7 +256,7 @@ export function CollegesPage() {
                 </label>
 
                 <label>
-                  Fond
+                  {t('Fond')}
                   <input
                     type="color"
                     name="couleurFond"
@@ -263,7 +266,7 @@ export function CollegesPage() {
                 </label>
 
                 <label>
-                  Texte
+                  {t('Texte')}
                   <input
                     type="color"
                     name="couleurTexte"
@@ -285,10 +288,10 @@ export function CollegesPage() {
                 }}
               >
                 <div>
-                  <strong>Aperçu du thème</strong>
-                  <span>{form.nom || 'Nom du cégep'}</span>
+                  <strong>{t('Aperçu du thème')}</strong>
+                  <span>{form.nom || t('Nom du cégep')}</span>
                 </div>
-                <button type="button">Action</button>
+                <button type="button">{t('Action')}</button>
               </div>
 
               <label>
@@ -300,7 +303,7 @@ export function CollegesPage() {
                     onChange={handleChange}
                     style={{ marginRight: '8px' }}
                   />
-                  Cégep actif
+                  {t('Cégep actif')}
                 </span>
               </label>
             </div>
@@ -308,10 +311,10 @@ export function CollegesPage() {
             <div className="form-actions">
               <button type="submit" className="primary-action" disabled={saving}>
                 {saving
-                  ? 'Enregistrement...'
+                  ? t('Enregistrement...')
                   : selectedCollege
-                    ? 'Modifier'
-                    : 'Créer'}
+                    ? t('Modifier')
+                    : t('Créer')}
               </button>
 
               {selectedCollege && (
@@ -321,7 +324,7 @@ export function CollegesPage() {
                   onClick={handleCancelEdit}
                   disabled={saving}
                 >
-                  Annuler
+                  {t('Annuler')}
                 </button>
               )}
             </div>
@@ -329,24 +332,24 @@ export function CollegesPage() {
         </div>
 
         <div className="panel admin-list-panel">
-          <h2>Cégeps</h2>
+          <h2>{t('Cégeps')}</h2>
 
           {loading ? (
-            <p>Chargement...</p>
+            <p>{t('Chargement...')}</p>
           ) : colleges.length === 0 ? (
             <div className="empty-state">
-              <p>Aucun cégep trouvé.</p>
+              <p>{t('Aucun cégep trouvé.')}</p>
             </div>
           ) : (
             <div className="table-shell">
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Nom</th>
-                    <th>Ville</th>
-                    <th>Thème</th>
-                    <th>Statut</th>
-                    <th>Actions</th>
+                    <th>{t('Nom')}</th>
+                    <th>{t('Ville')}</th>
+                    <th>{t('Thème')}</th>
+                    <th>{t('Statut')}</th>
+                    <th>{t('Actions')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -363,7 +366,7 @@ export function CollegesPage() {
                       </td>
                       <td>
                         <span className={college.actif ? 'badge badge-success' : 'badge badge-muted'}>
-                          {college.actif ? 'Actif' : 'Inactif'}
+                          {college.actif ? t('Actif') : t('Inactif')}
                         </span>
                       </td>
                       <td>
@@ -373,14 +376,14 @@ export function CollegesPage() {
                             className="secondary-action"
                             onClick={() => handleEdit(college)}
                           >
-                            Modifier
+                            {t('Modifier')}
                           </button>
                           <button
                             type="button"
                             className="danger-action"
                             onClick={() => handleDelete(college)}
                           >
-                            Désactiver
+                            {t('Désactiver')}
                           </button>
                         </div>
                       </td>

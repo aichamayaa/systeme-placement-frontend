@@ -1,11 +1,13 @@
 import { useState } from 'react';
-
+
+import { useTranslation } from 'react-i18next';
 export function RecommandationForm({
   employeurs,
   onEnvoyer,
   loading,
   error
 }) {
+  const { t } = useTranslation();
   const [idEmployeurDestinataire, setIdEmployeurDestinataire] = useState('');
   const [commentaire, setCommentaire] = useState('');
   const [lettre, setLettre] = useState(null);
@@ -37,13 +39,13 @@ export function RecommandationForm({
   return (
     <form className="admin-form" onSubmit={handleSubmit}>
       <label>
-        Employeur destinataire
+        {t('Employeur destinataire')}
         <select
           value={idEmployeurDestinataire}
           onChange={(event) => setIdEmployeurDestinataire(event.target.value)}
           required
         >
-          <option value="">Choisir un employeur</option>
+          <option value="">{t('Choisir un employeur')}</option>
 
           {employeurs.map((employeur) => (
             <option key={employeur.idEmployeur} value={employeur.idEmployeur}>
@@ -54,17 +56,17 @@ export function RecommandationForm({
       </label>
 
       <label>
-        Commentaire
+        {t('Commentaire')}
         <textarea
           rows="4"
           value={commentaire}
           onChange={(event) => setCommentaire(event.target.value)}
-          placeholder="Recommandation pour cet étudiant"
+          placeholder={t('Recommandation pour cet étudiant')}
         />
       </label>
 
       <label>
-        Lettre de recommandation (optionnel)
+        {t('Lettre de recommandation (optionnel)')}
         <input
           type="file"
           accept=".pdf,.doc,.docx"
@@ -75,7 +77,7 @@ export function RecommandationForm({
       {error && <p className="notice notice-error">{error}</p>}
 
       <button className="primary-action" type="submit" disabled={loading}>
-        {loading ? 'Envoi en cours...' : 'Envoyer la recommandation'}
+        {loading ? t('Envoi en cours...') : t('Envoyer la recommandation')}
       </button>
     </form>
   );

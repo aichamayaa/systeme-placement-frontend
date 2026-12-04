@@ -10,7 +10,9 @@ import {
   modifierLienCollegeDomaine,
   updateDomaineEtude
 } from '../../services/domaineEtudeService';
-
+
+import { useTranslation } from 'react-i18next';
+import i18n from '../../i18n';
 const initialForm = {
   nom: '',
   code: '',
@@ -32,10 +34,11 @@ function getErrorMessage(error) {
     return Object.values(data.errors).flat().join(' ');
   }
 
-  return data?.message ?? data?.title ?? 'Une erreur est survenue.';
+  return data?.message ?? data?.title ?? i18n.t('Une erreur est survenue.');
 }
 
 export function DomainesEtudesPage() {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   const [domaines, setDomaines] = useState([]);
@@ -93,7 +96,7 @@ export function DomainesEtudesPage() {
 
       return domainesVisibles;
     } catch (e) {
-      setError(getErrorMessage(e) || 'Impossible de charger les données.');
+      setError(getErrorMessage(e) || t('Impossible de charger les données.'));
       return [];
     } finally {
       setLoading(false);
@@ -199,13 +202,13 @@ export function DomainesEtudesPage() {
     const code = form.code.trim();
 
     if (!nom || !code) {
-      setError('Le nom et le code sont obligatoires.');
+      setError(t('Le nom et le code sont obligatoires.'));
       setSaving(false);
       return;
     }
 
     if (!selectedDomaine && isSuperAdmin && form.idsColleges.length === 0) {
-      setError('Sélectionnez au moins un cégep.');
+      setError(t('Sélectionnez au moins un cégep.'));
       setSaving(false);
       return;
     }
@@ -213,10 +216,10 @@ export function DomainesEtudesPage() {
     try {
       if (selectedDomaine) {
         await updateDomaineEtude(selectedDomaine.idDomaine, buildUpdatePayload());
-        setMessage('Domaine d’études modifié avec succès.');
+        setMessage(t('Domaine d’études modifié avec succès.'));
       } else {
         await createDomaineEtude(buildCreatePayload());
-        setMessage('Domaine d’études créé avec succès.');
+        setMessage(t('Domaine d’études créé avec succès.'));
       }
 
       setSelectedDomaine(null);
@@ -238,7 +241,7 @@ export function DomainesEtudesPage() {
     const idCollege = Number(collegeLinkForm.idCollege);
 
     if (!idCollege) {
-      setError('Sélectionnez un cégep à ajouter.');
+      setError(t('Sélectionnez un cégep à ajouter.'));
       return;
     }
 
@@ -266,7 +269,7 @@ export function DomainesEtudesPage() {
       }
 
       setCollegeLinkForm(initialCollegeLinkForm);
-      setMessage('Cégep ajouté au domaine avec succès.');
+      setMessage(t('Cégep ajouté au domaine avec succès.'));
     } catch (e) {
       setError(getErrorMessage(e));
     } finally {
@@ -314,7 +317,7 @@ export function DomainesEtudesPage() {
       );
 
       setSelectedDomaine(domaineMisAJour ?? null);
-      setMessage('Association cégep-domaine modifiée avec succès.');
+      setMessage(t('Association cégep-domaine modifiée avec succès.'));
     } catch (e) {
       setError(getErrorMessage(e));
     } finally {
@@ -324,7 +327,7 @@ export function DomainesEtudesPage() {
 
   async function handleDelete(domaine) {
     const confirmation = window.confirm(
-      `Désactiver le domaine "${domaine.nom}" ?`
+      t('Désactiver le domaine "{{nom}}" ?', { nom: domaine.nom })
     );
 
     if (!confirmation) return;
@@ -334,7 +337,7 @@ export function DomainesEtudesPage() {
 
     try {
       await deleteDomaineEtude(domaine.idDomaine);
-      setMessage('Domaine d’études désactivé avec succès.');
+      setMessage(t('Domaine d’études désactivé avec succès.'));
       await loadData();
     } catch (e) {
       setError(getErrorMessage(e));
@@ -345,7 +348,7 @@ export function DomainesEtudesPage() {
     const liens = domaine.colleges ?? [];
 
     if (liens.length === 0) {
-      return <span className="text-muted">Aucun cégep lié</span>;
+      return <span className="text-muted">{t('Aucun cégep lié')}</span>;
     }
 
     return (
@@ -353,7 +356,7 @@ export function DomainesEtudesPage() {
         {liens.map((college) => (
           <span key={college.idCollege}>
             {college.nomCollege}
-            {college.actif === false ? ' (inactif)' : ''}
+            {college.actif === false ? t(' (inactif)') : ''}
           </span>
         ))}
       </div>
@@ -364,14 +367,14 @@ export function DomainesEtudesPage() {
     const liens = domaine.colleges ?? [];
 
     if (liens.length === 0) {
-      return <span className="badge badge-muted">Non défini</span>;
+      return <span className="badge badge-muted">{t('Non défini')}</span>;
     }
 
     const accepte = liens.some((college) => college.accepteStagiaires);
 
     return (
       <span className={accepte ? 'badge badge-success' : 'badge badge-muted'}>
-        {accepte ? 'Oui' : 'Non'}
+        {accepte ? t('Oui') : t('Non')}
       </span>
     );
   }
@@ -380,10 +383,10 @@ export function DomainesEtudesPage() {
     <AppLayout>
       <section className="page-header">
         <div>
-          <p className="page-kicker">Administration</p>
-          <h1>Gestion des domaines d’études</h1>
+          <p className="page-kicker">{t('Administration')}</p>
+          <h1>{t('Gestion des domaines d’études')}</h1>
           <p>
-            Créez des domaines globaux et associez-les aux cégeps de la plateforme.
+            {t('Créez des domaines globaux et associez-les aux cégeps de la plateforme.')}
           </p>
         </div>
       </section>
@@ -396,40 +399,40 @@ export function DomainesEtudesPage() {
           <h2>
             {selectedDomaine
               ? isAdmin
-                ? 'Gérer le domaine pour votre cégep'
-                : 'Modifier un domaine d’études'
-              : 'Créer un domaine d’études'}
+                ? t('Gérer le domaine pour votre cégep')
+                : t('Modifier un domaine d’études')
+              : t('Créer un domaine d’études')}
           </h2>
 
           <form onSubmit={handleSubmit} className="admin-form">
             <div className="form-grid">
               <label>
-                Nom
+                {t('Nom')}
                 <input
                   type="text"
                   name="nom"
                   value={form.nom}
                   onChange={handleChange}
-                  placeholder="Ex. Informatique"
+                  placeholder={t('Ex. Informatique')}
                   disabled={selectedDomaine && isAdmin}
                 />
               </label>
 
               <label>
-                Code
+                {t('Code')}
                 <input
                   type="text"
                   name="code"
                   value={form.code}
                   onChange={handleChange}
-                  placeholder="Ex. INFO"
+                  placeholder={t('Ex. INFO')}
                   disabled={selectedDomaine && isAdmin}
                 />
               </label>
 
               {isSuperAdmin && !selectedDomaine && (
                 <div className="form-field-full">
-                  <p className="field-label">Cégeps liés</p>
+                  <p className="field-label">{t('Cégeps liés')}</p>
 
                   <div className="checkbox-list">
                     {collegesActifs.map((college) => (
@@ -448,7 +451,7 @@ export function DomainesEtudesPage() {
 
               {isAdmin && !selectedDomaine && (
                 <p className="form-help">
-                  Le domaine sera automatiquement lié à votre cégep.
+                  {t('Le domaine sera automatiquement lié à votre cégep.')}
                 </p>
               )}
 
@@ -462,7 +465,7 @@ export function DomainesEtudesPage() {
                       onChange={handleChange}
                       style={{ marginRight: '8px' }}
                     />
-                    Accepte les stagiaires
+                    {t('Accepte les stagiaires')}
                   </span>
                 </label>
               )}
@@ -477,7 +480,7 @@ export function DomainesEtudesPage() {
                     disabled={selectedDomaine && isAdmin}
                     style={{ marginRight: '8px' }}
                   />
-                  Domaine actif
+                  {t('Domaine actif')}
                 </span>
               </label>
             </div>
@@ -486,10 +489,10 @@ export function DomainesEtudesPage() {
               {(!selectedDomaine || isSuperAdmin) && (
                 <button type="submit" className="primary-action" disabled={saving}>
                   {saving
-                    ? 'Enregistrement...'
+                    ? t('Enregistrement...')
                     : selectedDomaine
-                      ? 'Modifier'
-                      : 'Créer'}
+                      ? t('Modifier')
+                      : t('Créer')}
                 </button>
               )}
 
@@ -500,7 +503,7 @@ export function DomainesEtudesPage() {
                   onClick={handleCancelEdit}
                   disabled={saving}
                 >
-                  Annuler
+                  {t('Annuler')}
                 </button>
               )}
             </div>
@@ -510,23 +513,23 @@ export function DomainesEtudesPage() {
             <div className="admin-form" style={{ marginTop: '24px' }}>
               <h3>
                 {isAdmin
-                  ? 'Paramètres de votre cégep'
-                  : 'Gérer les cégeps liés'}
+                  ? t('Paramètres de votre cégep')
+                  : t('Gérer les cégeps liés')}
               </h3>
 
               {(selectedDomaine.colleges ?? []).length === 0 ? (
                 <p className="form-help">
-                  Aucune association cégep-domaine n’est disponible.
+                  {t('Aucune association cégep-domaine n’est disponible.')}
                 </p>
               ) : (
                 <div className="table-shell">
                   <table className="table">
                     <thead>
                       <tr>
-                        <th>Cégep</th>
-                        <th>Accepte les stagiaires</th>
-                        <th>Lien actif</th>
-                        <th>Action</th>
+                        <th>{t('Cégep')}</th>
+                        <th>{t('Accepte les stagiaires')}</th>
+                        <th>{t('Lien actif')}</th>
+                        <th>{t('Action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -567,8 +570,8 @@ export function DomainesEtudesPage() {
                               onClick={() => handleSaveCollegeLink(college)}
                             >
                               {linkUpdatingId === college.idCollege
-                                ? 'Enregistrement...'
-                                : 'Enregistrer'}
+                                ? t('Enregistrement...')
+                                : t('Enregistrer')}
                             </button>
                           </td>
                         </tr>
@@ -582,23 +585,23 @@ export function DomainesEtudesPage() {
 
           {isSuperAdmin && selectedDomaine && (
             <form onSubmit={handleAddCollegeToDomaine} className="admin-form" style={{ marginTop: '24px' }}>
-              <h3>Ajouter un cégep à ce domaine</h3>
+              <h3>{t('Ajouter un cégep à ce domaine')}</h3>
 
               {collegesDisponiblesPourAjout.length === 0 ? (
                 <p className="form-help">
-                  Tous les cégeps actifs sont déjà liés à ce domaine.
+                  {t('Tous les cégeps actifs sont déjà liés à ce domaine.')}
                 </p>
               ) : (
                 <>
                   <div className="form-grid">
                     <label>
-                      Cégep à ajouter
+                      {t('Cégep à ajouter')}
                       <select
                         name="idCollege"
                         value={collegeLinkForm.idCollege}
                         onChange={handleCollegeLinkChange}
                       >
-                        <option value="">Sélectionner un cégep</option>
+                        <option value="">{t('Sélectionner un cégep')}</option>
                         {collegesDisponiblesPourAjout.map((college) => (
                           <option key={college.idCollege} value={college.idCollege}>
                             {college.nom}
@@ -616,7 +619,7 @@ export function DomainesEtudesPage() {
                           onChange={handleCollegeLinkChange}
                           style={{ marginRight: '8px' }}
                         />
-                        Accepte les stagiaires
+                        {t('Accepte les stagiaires')}
                       </span>
                     </label>
 
@@ -629,14 +632,14 @@ export function DomainesEtudesPage() {
                           onChange={handleCollegeLinkChange}
                           style={{ marginRight: '8px' }}
                         />
-                        Lien actif
+                        {t('Lien actif')}
                       </span>
                     </label>
                   </div>
 
                   <div className="form-actions">
                     <button type="submit" className="primary-action" disabled={linkSaving}>
-                      {linkSaving ? 'Ajout...' : 'Ajouter ce cégep'}
+                      {linkSaving ? t('Ajout...') : t('Ajouter ce cégep')}
                     </button>
                   </div>
                 </>
@@ -646,25 +649,25 @@ export function DomainesEtudesPage() {
         </div>
 
         <div className="panel admin-list-panel">
-          <h2>Domaines d’études</h2>
+          <h2>{t('Domaines d’études')}</h2>
 
           {loading ? (
-            <p>Chargement...</p>
+            <p>{t('Chargement...')}</p>
           ) : domaines.length === 0 ? (
             <div className="empty-state">
-              <p>Aucun domaine d’études trouvé.</p>
+              <p>{t('Aucun domaine d’études trouvé.')}</p>
             </div>
           ) : (
             <div className="table-shell">
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Nom</th>
-                    <th>Code</th>
-                    <th>Cégeps</th>
-                    <th>Stagiaires</th>
-                    <th>Statut</th>
-                    <th>Actions</th>
+                    <th>{t('Nom')}</th>
+                    <th>{t('Code')}</th>
+                    <th>{t('Cégeps')}</th>
+                    <th>{t('Stagiaires')}</th>
+                    <th>{t('Statut')}</th>
+                    <th>{t('Actions')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -676,7 +679,7 @@ export function DomainesEtudesPage() {
                       <td>{renderStagiaires(domaine)}</td>
                       <td>
                         <span className={domaine.actif ? 'badge badge-success' : 'badge badge-muted'}>
-                          {domaine.actif ? 'Actif' : 'Inactif'}
+                          {domaine.actif ? t('Actif') : t('Inactif')}
                         </span>
                       </td>
                       <td>
@@ -687,7 +690,7 @@ export function DomainesEtudesPage() {
                               className="secondary-action"
                               onClick={() => handleEdit(domaine)}
                             >
-                              {isAdmin ? 'Gérer' : 'Modifier'}
+                              {isAdmin ? t('Gérer') : t('Modifier')}
                             </button>
                           )}
 
@@ -700,7 +703,7 @@ export function DomainesEtudesPage() {
                               className="danger-action"
                               onClick={() => handleDelete(domaine)}
                             >
-                              Désactiver
+                              {t('Désactiver')}
                             </button>
                           )}
                         </div>

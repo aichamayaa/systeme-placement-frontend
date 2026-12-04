@@ -1,7 +1,9 @@
 import { formatDate } from '../../utils/formatDate';
 import { formatStatus } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
 export function OffreCard({ offre, onVoir, onModifier, onSupprimer, isEmployeur }) {
+  const { t } = useTranslation();
   const badgeTypeClass = offre.typeOffre === 'Stage' ? 'badge-stage' : 'badge-emploi';
   const badgeStatutClass = offre.statut === 'Active' ? 'badge-success' : 'badge-muted';
 
@@ -9,7 +11,7 @@ export function OffreCard({ offre, onVoir, onModifier, onSupprimer, isEmployeur 
     <div className="offre-card card">
       <div className="offre-card__header">
         <span className={`badge ${badgeTypeClass}`}>
-          {offre.typeOffre === 'Stage' ? 'Stage' : 'Emploi'}
+          {offre.typeOffre === 'Stage' ? t('Stage') : t('Emploi')}
         </span>
         <span className={`badge ${badgeStatutClass}`}>{formatStatus(offre.statut)}</span>
       </div>
@@ -29,9 +31,9 @@ export function OffreCard({ offre, onVoir, onModifier, onSupprimer, isEmployeur 
       )}
 
       <p className="offre-card__date">
-        Publié le {formatDate(offre.datePublication)}
+        {t('Publié le')} {formatDate(offre.datePublication)}
         {offre.dateExpiration && (
-          <> &middot; Expire le {formatDate(offre.dateExpiration)}</>
+          <> {t('· Expire le')} {formatDate(offre.dateExpiration)}</>
         )}
       </p>
 
@@ -41,7 +43,7 @@ export function OffreCard({ offre, onVoir, onModifier, onSupprimer, isEmployeur 
           className="table-action"
           onClick={() => onVoir(offre.idOffre)}
         >
-          Voir
+          {t('Voir')}
         </button>
 
         {isEmployeur && onModifier && (
@@ -50,7 +52,7 @@ export function OffreCard({ offre, onVoir, onModifier, onSupprimer, isEmployeur 
             className="table-action secondary-table-action"
             onClick={() => onModifier(offre)}
           >
-            Modifier
+            {t('Modifier')}
           </button>
         )}
 
@@ -59,12 +61,12 @@ export function OffreCard({ offre, onVoir, onModifier, onSupprimer, isEmployeur 
             type="button"
             className="table-action danger-action"
             onClick={() => {
-              if (window.confirm('Supprimer cette offre ?')) {
+              if (window.confirm(t('Supprimer cette offre ?'))) {
                 onSupprimer(offre.idOffre);
               }
             }}
           >
-            Supprimer
+            {t('Supprimer')}
           </button>
         )}
       </div>

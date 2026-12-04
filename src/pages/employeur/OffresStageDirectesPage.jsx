@@ -9,7 +9,9 @@ import {
 } from '../../services/offreStageDirecteService';
 import { formatDate } from '../../utils/formatDate';
 import { formatStatus } from '../../utils/formatStatus';
-
+
+import { useTranslation } from 'react-i18next';
+import { langueCourante } from '../../i18n';
 const STATUT_BADGE = {
   Envoyee: 'badge-muted',
   Acceptee: 'badge-success',
@@ -33,6 +35,7 @@ function toDateTimeOrNull(value) {
 }
 
 export function OffresStageDirectesPage() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const idEtudiantDepuisUrl = searchParams.get('idEtudiant');
 
@@ -79,7 +82,7 @@ export function OffresStageDirectesPage() {
 
     if (etudiantExiste) {
       setIdEtudiantSelectionne(idEtudiantDepuisUrl);
-      setMessage('Étudiant recommandé sélectionné automatiquement.');
+      setMessage(t('Étudiant recommandé sélectionné automatiquement.'));
     }
   }, [idEtudiantDepuisUrl, etudiants]);
 
@@ -99,7 +102,7 @@ export function OffresStageDirectesPage() {
       setOffres(offresData);
       setOffresDirectes(offresDirectesData);
     } catch (error) {
-      setErreur(getErreur(error, 'Impossible de charger les données.'));
+      setErreur(getErreur(error, t('Impossible de charger les données.')));
     } finally {
       setChargement(false);
     }
@@ -126,12 +129,12 @@ export function OffresStageDirectesPage() {
     setMessage(null);
 
     if (!idEtudiantSelectionne) {
-      setErreur('Veuillez sélectionner un étudiant.');
+      setErreur(t('Veuillez sélectionner un étudiant.'));
       return;
     }
 
     if (!form.conditions.trim()) {
-      setErreur('Les conditions sont obligatoires.');
+      setErreur(t('Les conditions sont obligatoires.'));
       return;
     }
 
@@ -140,7 +143,7 @@ export function OffresStageDirectesPage() {
       form.dateFinProposee &&
       form.dateFinProposee < form.dateDebutProposee
     ) {
-      setErreur('La date de fin doit être après la date de début.');
+      setErreur(t('La date de fin doit être après la date de début.'));
       return;
     }
 
@@ -160,7 +163,7 @@ export function OffresStageDirectesPage() {
     try {
       await creerOffreStageDirecte(payload);
 
-      setMessage('Offre de stage directe envoyée.');
+      setMessage(t('Offre de stage directe envoyée.'));
       setForm(initialForm);
       setIdEtudiantSelectionne('');
       setIdOffreSelectionnee('');
@@ -168,7 +171,7 @@ export function OffresStageDirectesPage() {
       await chargerOffresDirectes();
     } catch (error) {
       setErreur(
-        getErreur(error, "Impossible de créer l'offre de stage directe.")
+        getErreur(error, t("Impossible de créer l'offre de stage directe."))
       );
     } finally {
       setCreationEnCours(false);
@@ -178,10 +181,10 @@ export function OffresStageDirectesPage() {
   return (
     <AppLayout>
       <section className="page-header">
-        <p className="page-kicker">Employeur</p>
-        <h1>Offres de stage directes</h1>
+        <p className="page-kicker">{t('Employeur')}</p>
+        <h1>{t('Offres de stage directes')}</h1>
         <p>
-          Proposez directement un stage à un étudiant, avec ou sans candidature.
+          {t('Proposez directement un stage à un étudiant, avec ou sans candidature.')}
         </p>
       </section>
 
@@ -189,22 +192,21 @@ export function OffresStageDirectesPage() {
       {erreur && <p className="notice notice-error">{erreur}</p>}
 
       {chargement ? (
-        <p>Chargement...</p>
+        <p>{t('Chargement...')}</p>
       ) : (
         <section className="admin-grid">
           <div className="panel">
-            <h2>Nouvelle offre directe</h2>
+            <h2>{t('Nouvelle offre directe')}</h2>
 
             {idEtudiantDepuisUrl && (
               <p className="notice">
-                Un étudiant a été transmis depuis une recommandation. Vous
-                pouvez modifier la sélection au besoin.
+                {t('Un étudiant a été transmis depuis une recommandation. Vous pouvez modifier la sélection au besoin.')}
               </p>
             )}
 
             <form className="admin-form" onSubmit={handleSubmit}>
               <label>
-                Étudiant
+                {t('Étudiant')}
                 <select
                   value={idEtudiantSelectionne}
                   onChange={(event) =>
@@ -212,7 +214,7 @@ export function OffresStageDirectesPage() {
                   }
                   required
                 >
-                  <option value="">Choisir un étudiant</option>
+                  <option value="">{t('Choisir un étudiant')}</option>
                   {etudiants.map((etudiant) => (
                     <option
                       key={etudiant.idEtudiant}
@@ -227,7 +229,7 @@ export function OffresStageDirectesPage() {
 
               {etudiantSelectionne && (
                 <div className="notice">
-                  Étudiant sélectionné :{' '}
+                  {t('Étudiant sélectionné :')}{' '}
                   <strong>
                     {etudiantSelectionne.prenom} {etudiantSelectionne.nom}
                   </strong>
@@ -238,14 +240,14 @@ export function OffresStageDirectesPage() {
               )}
 
               <label>
-                Offre de stage liée (optionnel)
+                {t('Offre de stage liée (optionnel)')}
                 <select
                   value={idOffreSelectionnee}
                   onChange={(event) =>
                     setIdOffreSelectionnee(event.target.value)
                   }
                 >
-                  <option value="">Aucune offre liée</option>
+                  <option value="">{t('Aucune offre liée')}</option>
                   {offresStage.map((offre) => (
                     <option key={offre.idOffre} value={offre.idOffre}>
                       {offre.titre}
@@ -256,48 +258,48 @@ export function OffresStageDirectesPage() {
 
               <div className="form-grid">
                 <label>
-                  Date de début proposée
+                  {t('Date de début proposée')}
                   <input
                     type="date"
                     name="dateDebutProposee"
                     value={form.dateDebutProposee}
                     onChange={handleFormChange}
-                    lang="fr-CA"
+                    lang={langueCourante() === 'en' ? 'en-CA' : 'fr-CA'}
                   />
                 </label>
 
                 <label>
-                  Date de fin proposée
+                  {t('Date de fin proposée')}
                   <input
                     type="date"
                     name="dateFinProposee"
                     value={form.dateFinProposee}
                     onChange={handleFormChange}
-                    lang="fr-CA"
+                    lang={langueCourante() === 'en' ? 'en-CA' : 'fr-CA'}
                   />
                 </label>
               </div>
 
               <label>
-                Conditions
+                {t('Conditions')}
                 <textarea
                   name="conditions"
                   value={form.conditions}
                   onChange={handleFormChange}
                   rows={4}
                   required
-                  placeholder="Ex. Horaire, lieu, encadrement, modalités du stage..."
+                  placeholder={t('Ex. Horaire, lieu, encadrement, modalités du stage...')}
                 />
               </label>
 
               <label>
-                Commentaire
+                {t('Commentaire')}
                 <textarea
                   name="commentaire"
                   value={form.commentaire}
                   onChange={handleFormChange}
                   rows={3}
-                  placeholder="Commentaire optionnel pour l'étudiant."
+                  placeholder={t("Commentaire optionnel pour l'étudiant.")}
                 />
               </label>
 
@@ -307,32 +309,32 @@ export function OffresStageDirectesPage() {
                   className="primary-action"
                   disabled={creationEnCours || !idEtudiantSelectionne}
                 >
-                  {creationEnCours ? 'Envoi...' : "Envoyer l'offre directe"}
+                  {creationEnCours ? t('Envoi...') : t("Envoyer l'offre directe")}
                 </button>
               </div>
             </form>
           </div>
 
           <div className="panel admin-list-panel">
-            <h2>Offres directes envoyées</h2>
+            <h2>{t('Offres directes envoyées')}</h2>
 
             {offresDirectes.length === 0 ? (
               <div className="empty-state">
-                <h2>Aucune offre directe</h2>
-                <p>Les offres de stage directes envoyées apparaîtront ici.</p>
+                <h2>{t('Aucune offre directe')}</h2>
+                <p>{t('Les offres de stage directes envoyées apparaîtront ici.')}</p>
               </div>
             ) : (
               <div className="table-shell">
                 <table className="table">
                   <thead>
                     <tr>
-                      <th>Étudiant</th>
-                      <th>Conditions</th>
-                      <th>Début</th>
-                      <th>Fin</th>
-                      <th>Statut</th>
-                      <th>Réponse</th>
-                      <th>Date</th>
+                      <th>{t('Étudiant')}</th>
+                      <th>{t('Conditions')}</th>
+                      <th>{t('Début')}</th>
+                      <th>{t('Fin')}</th>
+                      <th>{t('Statut')}</th>
+                      <th>{t('Réponse')}</th>
+                      <th>{t('Date')}</th>
                     </tr>
                   </thead>
 

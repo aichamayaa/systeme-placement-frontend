@@ -3,10 +3,13 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import { formatRole } from '../../utils/formatStatus';
 import { compterNonLues } from '../../services/notificationService';
-
+import { LanguageSwitcher } from '../common/LanguageSwitcher';
+
+import { useTranslation } from 'react-i18next';
 const DEFAULT_LOGO = '/images/GeraldGodin_Logo_COULEUR@2x.png';
 
 export function Header() {
+  const { t } = useTranslation();
   const { user, collegeTheme, logout } = useAuth();
   const role = user?.role;
 
@@ -50,7 +53,7 @@ export function Header() {
 
   const navigationItems = [
     {
-      label: 'Tableau de bord',
+      label: t('Tableau de bord'),
       to: '/',
       roles: [
         'SuperAdministrateur',
@@ -61,97 +64,97 @@ export function Header() {
       ]
     },
     {
-      label: 'Gestion des utilisateurs',
+      label: t('Gestion des utilisateurs'),
       to: '/admin/users',
       roles: ['SuperAdministrateur', 'Administrateur']
     },
     {
-      label: 'Gestion des cégeps',
+      label: t('Gestion des cégeps'),
       to: '/admin/colleges',
       roles: ['SuperAdministrateur']
     },
     {
-      label: 'Domaines d’études',
+      label: t('Domaines d’études'),
       to: '/admin/domaines-etudes',
       roles: ['SuperAdministrateur', 'Administrateur']
     },
     {
-      label: 'Profil entreprise',
+      label: t('Profil entreprise'),
       to: '/employeur/profil-entreprise',
       roles: ['Employeur']
     },
     {
-      label: 'Mes offres',
+      label: t('Mes offres'),
       to: '/employeur/offres',
       roles: ['Employeur']
     },
     {
-      label: 'Candidatures reçues',
+      label: t('Candidatures reçues'),
       to: '/employeur/candidatures',
       roles: ['Employeur']
     },
     {
-      label: 'Demandes de stage',
+      label: t('Demandes de stage'),
       to: '/employeur/demandes-stage',
       roles: ['Employeur']
     },
     {
-      label: 'Offres de stage directes',
+      label: t('Offres de stage directes'),
       to: '/employeur/offres-stage-directes',
       roles: ['Employeur']
     },
     {
-      label: 'Recommandations reçues',
+      label: t('Recommandations reçues'),
       to: '/employeur/recommandations-recues',
       roles: ['Employeur']
     },
     {
-      label: 'Rechercher des offres',
+      label: t('Rechercher des offres'),
       to: '/recherche-offres',
       roles: ['Etudiant']
     },
     {
-      label: "Statut d'une offre",
+      label: t("Statut d'une offre"),
       to: '/statut-offre',
       roles: ['Etudiant']
     },
     {
-      label: 'Mes candidatures',
+      label: t('Mes candidatures'),
       to: '/mes-candidatures',
       roles: ['Etudiant']
     },
     {
-      label: 'Demande de stage',
+      label: t('Demande de stage'),
       to: '/demande-stage',
       roles: ['Etudiant']
     },
     {
-      label: 'Offres de stage reçues',
+      label: t('Offres de stage reçues'),
       to: '/offres-stage-recues',
       roles: ['Etudiant']
     },
     {
-      label: 'Mes démarches',
+      label: t('Mes démarches'),
       to: '/mes-demarches',
       roles: ['Etudiant']
     },
     {
-      label: 'Suivi des étudiants',
+      label: t('Suivi des étudiants'),
       to: '/responsable/suivi-etudiants',
       roles: ['ResponsableStage']
     },
     {
-      label: 'Recommandations',
+      label: t('Recommandations'),
       to: '/responsable/recommandations',
       roles: ['ResponsableStage']
     },
     {
-      label: 'Confirmations',
+      label: t('Confirmations'),
       to: '/stages/confirmations',
       roles: ['Employeur', 'ResponsableStage']
     },
     {
-      label: 'Notifications',
+      label: t('Notifications'),
       to: '/notifications',
       roles: ['Employeur', 'Etudiant', 'ResponsableStage']
     }
@@ -168,12 +171,14 @@ export function Header() {
           <img className="header-logo" src={logoUrl} alt={nomCollege} />
 
           <div>
-            <strong>Système de placement</strong>
+            <strong>{t('Système de placement')}</strong>
             <span>{nomCollege}</span>
           </div>
         </div>
 
         <div className="header-actions">
+          <LanguageSwitcher />
+
           {user && (
             <span className="header-user">
               {user.prenom} - {formatRole(user.role)}
@@ -182,14 +187,14 @@ export function Header() {
 
           {user && (
             <button type="button" onClick={logout}>
-              Déconnexion
+              {t('Déconnexion')}
             </button>
           )}
         </div>
       </div>
 
       {user && visibleNavigationItems.length > 0 && (
-        <nav className="app-nav" aria-label="Navigation principale">
+        <nav className="app-nav" aria-label={t('Navigation principale')}>
           {visibleNavigationItems.map((item) => {
             const estNotif = item.to === '/notifications';
             const alerte = estNotif && nonLues > 0;

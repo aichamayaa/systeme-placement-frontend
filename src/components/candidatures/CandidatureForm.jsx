@@ -4,8 +4,10 @@ import {
   uploadDocument,
   validerPostulation
 } from '../../services/candidatureService';
-
+
+import { useTranslation } from 'react-i18next';
 export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
+  const { t } = useTranslation();
   const cvInputRef = useRef(null);
   const lettreInputRef = useRef(null);
 
@@ -22,7 +24,7 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
     setMessage(null);
 
     if (!fichierCv) {
-      setErreur('Le CV est obligatoire.');
+      setErreur(t('Le CV est obligatoire.'));
       return;
     }
 
@@ -41,7 +43,10 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
       });
 
       setMessage(
-        `Merci d'avoir postulé à : ${titreOffre ?? "l'offre"}. Numéro de confirmation : ${candidature.idCandidature}.`
+        t("Merci d'avoir postulé à : {{titre}}. Numéro de confirmation : {{numero}}.", {
+          titre: titreOffre ?? t("l'offre"),
+          numero: candidature.idCandidature
+        })
       );
 
       setFichierCv(null);
@@ -61,7 +66,7 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
     } catch (error) {
       const messageApi = error?.response?.data?.message ?? error?.message;
 
-      setErreur(messageApi || "Impossible d'envoyer la candidature.");
+      setErreur(messageApi || t("Impossible d'envoyer la candidature."));
     } finally {
       setEnvoi(false);
     }
@@ -71,11 +76,10 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
     <form className="candidature-form" onSubmit={handleSubmit}>
       <div className="candidature-form__header">
         <div>
-          <p className="page-kicker">Documents requis</p>
-          <h3>Joindre mes documents</h3>
+          <p className="page-kicker">{t('Documents requis')}</p>
+          <h3>{t('Joindre mes documents')}</h3>
           <p>
-            Ajoutez votre CV et, au besoin, une lettre de motivation avant
-            d’envoyer votre candidature.
+            {t('Ajoutez votre CV et, au besoin, une lettre de motivation avant d’envoyer votre candidature.')}
           </p>
         </div>
       </div>
@@ -83,9 +87,9 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
       <div className="candidature-form__documents">
         <div className="upload-card">
           <div>
-            <span className="upload-card__label">CV</span>
-            <strong>PDF ou Word</strong>
-            <p>Document obligatoire pour postuler.</p>
+            <span className="upload-card__label">{t('CV')}</span>
+            <strong>{t('PDF ou Word')}</strong>
+            <p>{t('Document obligatoire pour postuler.')}</p>
           </div>
 
           <button
@@ -93,11 +97,11 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
             className="secondary-action"
             onClick={() => cvInputRef.current?.click()}
           >
-            Choisir un fichier
+            {t('Choisir un fichier')}
           </button>
 
           <span className={fichierCv ? 'upload-card__file' : 'upload-card__empty'}>
-            {fichierCv ? fichierCv.name : 'Aucun fichier choisi'}
+            {fichierCv ? fichierCv.name : t('Aucun fichier choisi')}
           </span>
 
           <input
@@ -111,9 +115,9 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
 
         <div className="upload-card">
           <div>
-            <span className="upload-card__label">Lettre de motivation</span>
-            <strong>PDF ou Word</strong>
-            <p>Optionnelle, mais recommandée.</p>
+            <span className="upload-card__label">{t('Lettre de motivation')}</span>
+            <strong>{t('PDF ou Word')}</strong>
+            <p>{t('Optionnelle, mais recommandée.')}</p>
           </div>
 
           <button
@@ -121,13 +125,13 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
             className="secondary-action"
             onClick={() => lettreInputRef.current?.click()}
           >
-            Choisir un fichier
+            {t('Choisir un fichier')}
           </button>
 
           <span
             className={fichierLettre ? 'upload-card__file' : 'upload-card__empty'}
           >
-            {fichierLettre ? fichierLettre.name : 'Aucun fichier choisi'}
+            {fichierLettre ? fichierLettre.name : t('Aucun fichier choisi')}
           </span>
 
           <input
@@ -145,7 +149,7 @@ export function CandidatureForm({ idOffre, titreOffre, onSuccess }) {
 
       <div className="candidature-form__actions">
         <button type="submit" className="primary-action" disabled={envoi}>
-          {envoi ? 'Envoi en cours...' : 'Soumettre ma candidature'}
+          {envoi ? t('Envoi en cours...') : t('Soumettre ma candidature')}
         </button>
       </div>
     </form>

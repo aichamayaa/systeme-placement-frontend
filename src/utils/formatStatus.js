@@ -1,3 +1,5 @@
+import i18n from '../i18n';
+
 const STATUS_LABELS = Object.freeze({
   Active: 'Active',
   Fermee: 'Fermée',
@@ -32,9 +34,9 @@ const ROLE_LABELS = Object.freeze({
 });
 
 export function formatStatus(value) {
-  return STATUS_LABELS[value] ?? value ?? '';
+  return i18n.t(STATUS_LABELS[value] ?? value ?? '');
 }
 
 export function formatRole(value) {
-  return ROLE_LABELS[value] ?? value ?? '';
+  return i18n.t(ROLE_LABELS[value] ?? value ?? '');
 }

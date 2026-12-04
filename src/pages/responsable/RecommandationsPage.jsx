@@ -8,7 +8,8 @@ import {
   envoyerRecommandation,
   getRecommandationsEtudiant
 } from '../../services/recommandationService';
-
+
+import { useTranslation } from 'react-i18next';
 function messageErreur(error) {
   const data = error.response?.data;
 
@@ -20,6 +21,7 @@ function messageErreur(error) {
 }
 
 export function RecommandationsPage() {
+  const { t } = useTranslation();
   const [etudiants, setEtudiants] = useState([]);
   const [employeurs, setEmployeurs] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -93,7 +95,7 @@ export function RecommandationsPage() {
       const data = await getRecommandationsEtudiant(selected.idEtudiant);
       setRecommandations(data);
 
-      setSucces('Recommandation envoyée avec succès.');
+      setSucces(t('Recommandation envoyée avec succès.'));
     } catch (error) {
       setErreurForm(messageErreur(error));
     } finally {
@@ -108,11 +110,10 @@ export function RecommandationsPage() {
   return (
     <AppLayout>
       <section className="page-header">
-        <p className="page-kicker">Responsable de stage</p>
-        <h1>Recommandations</h1>
+        <p className="page-kicker">{t('Responsable de stage')}</p>
+        <h1>{t('Recommandations')}</h1>
         <p>
-          Recommandez un étudiant à un employeur avec un commentaire ou une
-          lettre.
+          {t('Recommandez un étudiant à un employeur avec un commentaire ou une lettre.')}
         </p>
       </section>
 
@@ -121,15 +122,15 @@ export function RecommandationsPage() {
 
       <section className="admin-grid">
         <div className="panel admin-list-panel">
-          <h2>Étudiants suivis</h2>
+          <h2>{t('Étudiants suivis')}</h2>
 
-          {loading && <p>Chargement des étudiants...</p>}
+          {loading && <p>{t('Chargement des étudiants...')}</p>}
 
           {!loading && etudiants.length === 0 && (
             <div className="empty-state">
-              <h2>Aucun étudiant trouvé</h2>
+              <h2>{t('Aucun étudiant trouvé')}</h2>
               <p>
-                Aucun étudiant n’est rattaché à votre collège pour le moment.
+                {t('Aucun étudiant n’est rattaché à votre collège pour le moment.')}
               </p>
             </div>
           )}
@@ -139,8 +140,8 @@ export function RecommandationsPage() {
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Étudiant</th>
-                    <th>Action</th>
+                    <th>{t('Étudiant')}</th>
+                    <th>{t('Action')}</th>
                   </tr>
                 </thead>
 
@@ -161,7 +162,7 @@ export function RecommandationsPage() {
                           type="button"
                           onClick={() => ouvrirEtudiant(etudiant)}
                         >
-                          Recommander
+                          {t('Recommander')}
                         </button>
                       </td>
                     </tr>
@@ -175,10 +176,9 @@ export function RecommandationsPage() {
         <div className="panel">
           {!selected && (
             <div className="empty-state">
-              <h2>Recommandation</h2>
+              <h2>{t('Recommandation')}</h2>
               <p>
-                Sélectionnez un étudiant pour envoyer une recommandation à un
-                employeur.
+                {t('Sélectionnez un étudiant pour envoyer une recommandation à un employeur.')}
               </p>
             </div>
           )}
@@ -191,10 +191,10 @@ export function RecommandationsPage() {
 
               <p>{selected.courriel}</p>
 
-              <h3>Recommandations envoyées</h3>
+              <h3>{t('Recommandations envoyées')}</h3>
 
               {loadingRecommandations ? (
-                <p>Chargement des recommandations...</p>
+                <p>{t('Chargement des recommandations...')}</p>
               ) : (
                 <RecommandationTable recommandations={recommandations} />
               )}

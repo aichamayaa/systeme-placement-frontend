@@ -3,7 +3,8 @@ import { AppLayout } from '../../components/layout/AppLayout';
 import { getDomainesEtudes } from '../../services/domaineEtudeService';
 import { creerDemandeStage, getMesDemandesStage } from '../../services/demandeStageService';
 import { formatDate } from '../../utils/formatDate';
-
+
+import { useTranslation } from 'react-i18next';
 const STATUT_LABELS = {
   Ouverte: 'Ouverte',
   Pourvue: 'Pourvue',
@@ -26,6 +27,7 @@ const SESSIONS = [
 ];
 
 export function DemandeStagePage() {
+  const { t } = useTranslation();
   const [domaines, setDomaines] = useState([]);
   const [demandes, setDemandes] = useState([]);
   const [idDomaine, setIdDomaine] = useState('');
@@ -41,14 +43,14 @@ export function DemandeStagePage() {
       const data = await getMesDemandesStage();
       setDemandes(data);
     } catch {
-      setErreur('Impossible de charger vos demandes.');
+      setErreur(t('Impossible de charger vos demandes.'));
     }
   }
 
   useEffect(() => {
     getDomainesEtudes()
       .then(setDomaines)
-      .catch(() => setErreur('Impossible de charger les domaines.'));
+      .catch(() => setErreur(t('Impossible de charger les domaines.')));
     charger();
   }, []);
 
@@ -57,7 +59,7 @@ export function DemandeStagePage() {
     setErreur(null);
     setMessage(null);
     if (!idDomaine || !description.trim()) {
-      setErreur("Le domaine et la description sont obligatoires.");
+      setErreur(t('Le domaine et la description sont obligatoires.'));
       return;
     }
     setEnvoi(true);
@@ -68,14 +70,14 @@ export function DemandeStagePage() {
         periodeSouhaitee: periodeSouhaitee || null,
         competences: competences || null
       });
-      setMessage('Demande de stage envoyée.');
+      setMessage(t('Demande de stage envoyée.'));
       setIdDomaine('');
       setPeriodeSouhaitee('');
       setCompetences('');
       setDescription('');
       charger();
     } catch {
-      setErreur("Impossible d'envoyer la demande de stage.");
+      setErreur(t("Impossible d'envoyer la demande de stage."));
     } finally {
       setEnvoi(false);
     }
@@ -84,40 +86,40 @@ export function DemandeStagePage() {
   return (
     <AppLayout>
       <div className="page-header">
-        <p className="page-kicker">Espace étudiant</p>
-        <h1>Demande de stage</h1>
-        <p>Formulez une demande de stage dans un domaine d’études.</p>
+        <p className="page-kicker">{t('Espace étudiant')}</p>
+        <h1>{t('Demande de stage')}</h1>
+        <p>{t('Formulez une demande de stage dans un domaine d’études.')}</p>
       </div>
 
       <form className="panel demande-stage-form" onSubmit={handleSubmit}>
         <div className="form-grid demande-stage-form__grid">
           <label className="demande-stage-form__field">
-            Domaine d’études *
+            {t('Domaine d’études *')}
             <select value={idDomaine} onChange={(e) => setIdDomaine(e.target.value)}>
-              <option value="">-- Choisir --</option>
+              <option value="">{t('-- Choisir --')}</option>
               {domaines.map((d) => (
                 <option key={d.idDomaine} value={d.idDomaine}>{d.nom}</option>
               ))}
             </select>
           </label>
           <label className="demande-stage-form__field">
-            Période souhaitée
+            {t('Période souhaitée')}
             <select
               value={periodeSouhaitee}
               onChange={(e) => setPeriodeSouhaitee(e.target.value)}
             >
-              <option value="">-- Choisir --</option>
+              <option value="">{t('-- Choisir --')}</option>
               {SESSIONS.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>{t(s)}</option>
               ))}
             </select>
           </label>
           <label className="demande-stage-form__field demande-stage-form__field--full">
-            Compétences
+            {t('Compétences')}
             <textarea rows={2} value={competences} onChange={(e) => setCompetences(e.target.value)} />
           </label>
           <label className="demande-stage-form__field demande-stage-form__field--full">
-            Description du projet *
+            {t('Description du projet *')}
             <textarea rows={4} value={description} onChange={(e) => setDescription(e.target.value)} required />
           </label>
         </div>
@@ -127,7 +129,7 @@ export function DemandeStagePage() {
 
         <div className="form-actions">
           <button type="submit" className="primary-action" disabled={envoi}>
-            {envoi ? 'Envoi...' : 'Envoyer la demande'}
+            {envoi ? t('Envoi...') : t('Envoyer la demande')}
           </button>
         </div>
       </form>
@@ -135,8 +137,8 @@ export function DemandeStagePage() {
       <section className="panel demande-stage-list">
         <div className="demande-stage-list__header">
           <div>
-            <p className="page-kicker">Suivi</p>
-            <h2>Mes demandes de stage</h2>
+            <p className="page-kicker">{t('Suivi')}</p>
+            <h2>{t('Mes demandes de stage')}</h2>
           </div>
 
           <span className="badge badge-muted">
@@ -147,17 +149,17 @@ export function DemandeStagePage() {
 
         {demandes.length === 0 ? (
           <div className="empty-state">
-            Aucune demande pour le moment.
+            {t('Aucune demande pour le moment.')}
           </div>
         ) : (
           <div className="table-shell">
             <table className="table">
               <thead>
                 <tr>
-                  <th>Domaine</th>
-                  <th>Période</th>
-                  <th>Statut</th>
-                  <th>Date</th>
+                  <th>{t('Domaine')}</th>
+                  <th>{t('Période')}</th>
+                  <th>{t('Statut')}</th>
+                  <th>{t('Date')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -167,7 +169,7 @@ export function DemandeStagePage() {
                     <td>{d.periodeSouhaitee ?? '—'}</td>
                     <td>
                       <span className={`badge ${STATUT_BADGE[d.statut] ?? 'badge-muted'}`}>
-                        {STATUT_LABELS[d.statut] ?? d.statut}
+                        {t(STATUT_LABELS[d.statut] ?? d.statut)}
                       </span>
                     </td>
                     <td>{formatDate(d.dateCreation)}</td>

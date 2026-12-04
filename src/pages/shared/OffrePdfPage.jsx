@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
 export function OffrePdfPage() {
-  return <h1>Offre en format PDF</h1>;
+  const { t } = useTranslation();
+  return <h1>{t('Offre en format PDF')}</h1>;
 }

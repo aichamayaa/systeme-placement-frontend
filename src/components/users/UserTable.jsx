@@ -1,11 +1,13 @@
 import { formatDateTime } from '../../utils/formatDate';
-import { formatRole } from '../../utils/formatStatus';
+import { formatRole } from '../../utils/formatStatus';
+import { useTranslation } from 'react-i18next';
 export function UserTable({ users, onEdit, onToggleActif }) {
+  const { t } = useTranslation();
   if (!users.length) {
     return (
       <div className="empty-state">
-        <h2>Aucun utilisateur</h2>
-        <p>{"Aucun compte utilisateur n'a encore été créé."}</p>
+        <h2>{t('Aucun utilisateur')}</h2>
+        <p>{t("Aucun compte utilisateur n'a encore été créé.")}</p>
       </div>
     );
   }
@@ -15,14 +17,14 @@ export function UserTable({ users, onEdit, onToggleActif }) {
       <table className="table">
         <thead>
           <tr>
-            <th>Nom</th>
-            <th>{"Nom d'utilisateur"}</th>
-            <th>Courriel</th>
-            <th>Rôle</th>
-            <th>College</th>
-            <th>Statut</th>
-            <th>Dernière connexion</th>
-            <th>Actions</th>
+            <th>{t('Nom')}</th>
+            <th>{t("Nom d'utilisateur")}</th>
+            <th>{t('Courriel')}</th>
+            <th>{t('Rôle')}</th>
+            <th>{t('College')}</th>
+            <th>{t('Statut')}</th>
+            <th>{t('Dernière connexion')}</th>
+            <th>{t('Actions')}</th>
           </tr>
         </thead>
 
@@ -36,7 +38,7 @@ export function UserTable({ users, onEdit, onToggleActif }) {
               <td>{user.nomCollege ?? user.idCollege ?? '-'}</td>
               <td>
                 <span className={user.actif ? 'badge badge-success' : 'badge badge-muted'}>
-                  {user.actif ? 'Actif' : 'Inactif'}
+                  {user.actif ? t('Actif') : t('Inactif')}
                 </span>
               </td>
               <td>
@@ -51,7 +53,7 @@ export function UserTable({ users, onEdit, onToggleActif }) {
                     type="button"
                     onClick={() => onEdit(user)}
                   >
-                    Modifier
+                    {t('Modifier')}
                   </button>
 
                   <button
@@ -59,7 +61,7 @@ export function UserTable({ users, onEdit, onToggleActif }) {
                     type="button"
                     onClick={() => onToggleActif(user)}
                   >
-                    {user.actif ? 'Désactiver' : 'Activer'}
+                    {user.actif ? t('Désactiver') : t('Activer')}
                   </button>
                 </div>
               </td>

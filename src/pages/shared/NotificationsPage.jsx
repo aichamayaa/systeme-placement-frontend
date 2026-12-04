@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { AppLayout } from '../../components/layout/AppLayout';
 import { getMesNotifications, marquerLue } from '../../services/notificationService';
 import { formatDateTime } from '../../utils/formatDate';
-
+
+import { useTranslation } from 'react-i18next';
 export function NotificationsPage() {
+  const { t } = useTranslation();
   const [notifications, setNotifications] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(null);
@@ -17,7 +19,7 @@ export function NotificationsPage() {
       setNotifications(data);
       setErreur(null);
     } catch {
-      setErreur('Impossible de charger les notifications.');
+      setErreur(t('Impossible de charger les notifications.'));
     } finally {
       setChargement(false);
     }
@@ -32,7 +34,7 @@ export function NotificationsPage() {
       await marquerLue(id);
       charger();
     } catch {
-      setErreur('Impossible de marquer la notification.');
+      setErreur(t('Impossible de marquer la notification.'));
     }
   }
 
@@ -52,18 +54,18 @@ export function NotificationsPage() {
   return (
     <AppLayout>
       <div className="page-header">
-        <p className="page-kicker">Notifications</p>
-        <h1>Mes notifications</h1>
-        <p>Les événements liés à vos offres et candidatures.</p>
+        <p className="page-kicker">{t('Notifications')}</p>
+        <h1>{t('Mes notifications')}</h1>
+        <p>{t('Les événements liés à vos offres et candidatures.')}</p>
       </div>
 
       {erreur && <p className="notice notice-error">{erreur}</p>}
-      {chargement && <p>Chargement...</p>}
+      {chargement && <p>{t('Chargement...')}</p>}
 
       {!chargement && notifications.length === 0 && (
         <div className="empty-state">
-          <h2>Aucune notification</h2>
-          <p>Vous n’avez aucune notification pour le moment.</p>
+          <h2>{t('Aucune notification')}</h2>
+          <p>{t('Vous n’avez aucune notification pour le moment.')}</p>
         </div>
       )}
 
@@ -72,10 +74,10 @@ export function NotificationsPage() {
           <table className="table">
             <thead>
               <tr>
-                <th>Message</th>
-                <th>Date</th>
-                <th>Statut</th>
-                <th>Action</th>
+                <th>{t('Message')}</th>
+                <th>{t('Date')}</th>
+                <th>{t('Statut')}</th>
+                <th>{t('Action')}</th>
               </tr>
             </thead>
             <tbody>
@@ -85,7 +87,7 @@ export function NotificationsPage() {
                   <td>{formatDateTime(n.dateCreation)}</td>
                   <td>
                     <span className={`badge ${n.lue ? 'badge-muted' : 'badge-success'}`}>
-                      {n.lue ? 'Lue' : 'Nouvelle'}
+                      {n.lue ? t('Lue') : t('Nouvelle')}
                     </span>
                   </td>
                   <td>
@@ -96,7 +98,7 @@ export function NotificationsPage() {
                           className="table-action"
                           onClick={() => handleVoir(n)}
                         >
-                          Voir
+                          {t('Voir')}
                         </button>
                       )}
                       {!n.lue ? (
@@ -105,7 +107,7 @@ export function NotificationsPage() {
                           className="table-action secondary-table-action"
                           onClick={() => handleLue(n.idNotification)}
                         >
-                          Marquer comme lue
+                          {t('Marquer comme lue')}
                         </button>
                       ) : (
                         !n.lien && <span>—</span>
